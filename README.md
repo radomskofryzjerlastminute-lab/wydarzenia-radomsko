@@ -64,6 +64,7 @@ Wszystko edytujesz w jednym pliku `events.json`, bezpośrednio na GitHubie.
 ```json
 {
   "id": "mdk-2027-02-09-jezioro-labedzie",
+  "city": "radomsko",
   "title": "Jezioro Łabędzie – Królewski Balet Klasyczny",
   "date": "2027-02-09",
   "time": "19:00",
@@ -84,6 +85,7 @@ Wszystko edytujesz w jednym pliku `events.json`, bezpośrednio na GitHubie.
 | `time` | Godzina `GG:MM` albo `null`, jeśli organizator jej nie podał. |
 | `endDate` | Opcjonalnie, dla wystaw: data końca. Przy wystawie bez znanej daty otwarcia ustaw `"date": null`. Wystawa pokazuje się wtedy w sekcji „Trwa”. |
 | `endTime` | Opcjonalnie: godzina końca. Bez niej kalendarz przyjmie 2 godziny. |
+| `city` | Miasto: `radomsko`, `belchatow`, `piotrkow` albo `czestochowa`. Bez tego pola wydarzenie trafi do Radomska. |
 | `category` | Jedna z: `koncert`, `teatr`, `wystawa`, `kino`, `sport`, `dzieci`, `spotkanie`, `warsztaty`, `inne`. |
 | `price` | Tekst, np. `"Wstęp wolny"`, albo `null`. Aplikacja wyświetli wtedy „sprawdź u organizatora”. |
 | `source` | **Obowiązkowo**: link do ogłoszenia na oficjalnej stronie organizatora. |
@@ -95,11 +97,27 @@ Wszystko edytujesz w jednym pliku `events.json`, bezpośrednio na GitHubie.
 Jeśli po zmianie lista na stronie jest pusta i widać komunikat „Nie udało się wczytać wydarzeń”, w pliku jest błąd składni. Najczęściej to brakujący przecinek między `}` a `{` albo przecinek po ostatnim bloku. Wklej zawartość pliku do https://jsonlint.com: pokaże numer błędnej linii.
 
 ### Skąd brać wydarzenia (oficjalne strony)
+
+**Radomsko**
 - MDK Radomsko, kalendarz na stronie głównej: https://mdkradomsko.pl/
 - MOSiR Radomsko: https://mosir-radomsko.pl/aktualnosci
 - Muzeum Regionalne: https://muzeum.radomsko.pl/aktualnosci/
 - Miejska Biblioteka Publiczna: http://www.mbp-radomsko.pl/
 - Starostwo Powiatowe, kategoria Kultura: https://www.radomszczanski.pl/aktualnosci-22-kultura.html
+
+**Bełchatów**
+- MCK Bełchatów: https://www.mckbelchatow.pl/wydarzenia/wydarzenia_2026
+- Województwo Łódzkie, miesięczne zestawienia wydarzeń: https://lodzkie.travel/
+
+**Piotrków Trybunalski**
+- Miejski kalendarz imprez (MOK, OSiR, Muzeum, Mediateka): https://karta.piotrkow.pl/kalendarz-imprez
+- Biblioteka i Kino PIKSEL: https://biblioteka.piotrkow.pl/wydarzenia/
+
+**Częstochowa**
+- Filharmonia Częstochowska: https://www.filharmonia.com.pl/repertuar
+- Teatr im. A. Mickiewicza: https://www.teatr-mickiewicza.pl/repertuar
+- DMD Arena (hala miejska): https://hala-czestochowa.pl/kalendarz-imprez/
+- Miasto: https://plus.czestochowa.pl/ i https://wczestochowie.pl/
 
 Opisy pisz własnymi słowami, krótko, bez kopiowania całych akapitów z ogłoszeń.
 

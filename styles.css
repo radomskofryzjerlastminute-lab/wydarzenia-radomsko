@@ -88,6 +88,10 @@ main{max-width:720px;margin:-30px auto 0;padding:0 12px 24px}
 .gtiles button.zero{color:var(--mut)}
 .gtiles button.zero .ci{filter:grayscale(1);opacity:.55}
 
+.h2.gap{margin-top:16px}
+.gtiles .full{grid-column:1/-1}
+.cities li:not(.full) .ci{display:none}
+
 /* lista wydarzeń */
 .mh{font-weight:700;color:var(--gt);margin:14px 0 8px;font-size:15px}
 .mh:first-child{margin-top:0}

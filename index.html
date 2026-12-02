@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wydarzenia Radomsko i okolice – co dziś, jutro i w weekend | Radomsko Last Minute</title>
-  <meta name="description" content="Koncerty, spektakle, wystawy, kino i sport w Radomsku i okolicy. Wydarzenia z oficjalnych stron MDK, MOSiR, muzeum, biblioteki i starostwa. Przypomnienie w kalendarzu telefonu.">
+  <meta name="description" content="Koncerty, spektakle, wystawy, kino i sport w Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie. Wydarzenia z oficjalnych stron instytucji i miast. Przypomnienie w kalendarzu telefonu.">
   <meta name="theme-color" content="#7c3aed">
   <link rel="canonical" href="https://wydarzenia.radomskolastminute.pl/">
   <meta property="og:title" content="Wydarzenia – Radomsko i okolice">
@@ -23,7 +23,7 @@
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <header class="top">
@@ -31,7 +31,7 @@
       <img src="ikona.svg" alt="" width="52" height="52">
       <div>
         <h1>Wydarzenia</h1>
-        <p class="sub">Radomsko i okolice – co się dzieje dziś, jutro i w weekend</p>
+        <p class="sub">Radomsko, Bełchatów, Piotrków, Częstochowa – dziś, jutro, w weekend</p>
       </div>
       <button type="button" class="themeBtn" data-look aria-label="Zmień kolory i tło"><span aria-hidden="true">🎨</span><small>Wygląd</small></button>
     </div>
@@ -47,7 +47,9 @@
           <button type="button" data-when="weekend" role="tab">Weekend</button>
           <button type="button" data-when="wszystko" role="tab">Wszystko</button>
         </div>
-        <h2 class="h2">Kategorie</h2>
+        <h2 class="h2">Miasto</h2>
+        <ul class="gtiles cities" id="cities" aria-label="Miasto"></ul>
+        <h2 class="h2 gap">Kategorie</h2>
         <ul class="gtiles cats" id="cats" aria-label="Kategorie"></ul>
       </section>
 
@@ -117,7 +119,10 @@
             <label class="lbl">Godzina<input type="time" name="time"></label>
           </div>
           <label class="lbl">Miejsce i adres*<input type="text" name="place" required maxlength="160" placeholder="np. MDK, ul. Brzeźnicka 5"></label>
-          <label class="lbl">Kategoria<select class="sel" name="category" id="formCat"></select></label>
+          <div class="row">
+            <label class="lbl">Miasto<select class="sel" name="city" id="formCity"></select></label>
+            <label class="lbl">Kategoria<select class="sel" name="category" id="formCat"></select></label>
+          </div>
           <label class="lbl">Organizator*<input type="text" name="organizer" required maxlength="120"></label>
           <label class="lbl">Link do oficjalnego ogłoszenia*<input type="url" name="source" required placeholder="https://…"></label>
           <label class="lbl">Cena / bilety<input type="text" name="price" maxlength="120" placeholder="np. wstęp wolny"></label>
@@ -134,10 +139,10 @@
   </main>
 
   <div class="foot">
-    <p>Strona prywatna, niezwiązana z instytucjami ani organizatorami. Dane: oficjalne strony MDK, MOSiR, Muzeum Regionalnego, MBP i Starostwa Powiatowego w Radomsku.<span id="akt"></span> Zawsze sprawdź szczegóły u organizatora.</p>
+    <p>Strona prywatna, niezwiązana z instytucjami ani organizatorami. Dane: oficjalne strony instytucji kultury, sportu i urzędów w Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie.<span id="akt"></span> Zawsze sprawdź szczegóły u organizatora.</p>
     <p><a href="#" data-tab="dodaj">✉️ Zgłoś wydarzenie albo błąd</a></p>
     <p><a href="#" data-look>🎨 Zmień kolory i tło</a></p>
-    <p class="small">Wersja aplikacji: 6</p>
+    <p class="small">Wersja aplikacji: 7</p>
   </div>
 
   <nav class="tabbar" aria-label="Nawigacja">
@@ -165,6 +170,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

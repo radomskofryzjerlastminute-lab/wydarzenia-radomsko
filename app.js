@@ -18,13 +18,21 @@
     warsztaty: { i: '✂️', n: 'Warsztaty', c: '#a16207' },
     inne:      { i: '✨', n: 'Inne', c: '#64748b' }
   };
+  var CITIES = {
+    radomsko:    { n: 'Radomsko', s: 'Radomsko' },
+    belchatow:   { n: 'Bełchatów', s: 'Bełchatów' },
+    piotrkow:    { n: 'Piotrków Trybunalski', s: 'Piotrków Tryb.' },
+    czestochowa: { n: 'Częstochowa', s: 'Częstochowa' }
+  };
+  function cityOf(e) { return CITIES[e.city] ? e.city : 'radomsko'; }
   var CATS = {}; Object.keys(CAT).forEach(function (k) { CATS[k] = CAT[k].i + ' ' + CAT[k].n; });
   function cat(e) { return CAT[e.category] || CAT.inne; }
   var DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
   var DAYS_SHORT = ['nd', 'pn', 'wt', 'śr', 'czw', 'pt', 'sb'];
   var MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 
-  var state = { events: [], updated: null, when: 'dzis', cat: 'all', today: todayStr() };
+  var state = { events: [], updated: null, when: 'dzis', cat: 'all', city: 'all', today: todayStr() };
+  try { var sc = localStorage.getItem('wr_city'); if (sc && (sc === 'all' || CITIES[sc])) state.city = sc; } catch (e) {}
   var $ = function (s) { return document.querySelector(s); };
 
   /* ---------- daty (wszystko liczone w czasie polskim) ---------- */
@@ -87,13 +95,13 @@
 
   function cardHTML(e, showDay) {
     var box;
-    if (isOngoing(e)) box = '<b>🖼️</b><small>do ' + shortDate(span(e).end) + '</small>';
+    if (isOngoing(e)) box = '<b>' + cat(e).i + '</b><small>' + (span(e).start > state.today ? 'od ' + shortDate(span(e).start) : 'do ' + shortDate(span(e).end)) + '</small>';
     else if (showDay) box = '<b>' + shortDate(e.date) + '</b><small>' + DAYS_SHORT[dow(e.date)] + (e.time ? ' ' + e.time : '') + '</small>';
     else box = '<b>' + (e.time || '🕒') + '</b><small>' + (e.time ? DAYS_SHORT[dow(e.date)] : 'godz. u org.') + '</small>';
     var on = isSaved(e.id), c = cat(e);
     return '<div class="tile" role="button" tabindex="0" data-id="' + esc(e.id) + '" style="--c:' + c.c + '">' +
       '<div class="dd">' + box + '</div>' +
-      '<div class="tb"><b>' + esc(e.title) + '</b><small>📍 ' + esc(e.place) + '</small>' +
+      '<div class="tb"><b>' + esc(e.title) + '</b><small>📍 ' + esc(e.place) + (state.city === 'all' || showDay ? ' · ' + esc(CITIES[cityOf(e)].s) : '') + '</small>' +
       '<span class="cat">' + c.i + ' ' + esc(c.n) + '</span></div>' +
       '<button type="button" class="star' + (on ? ' on' : '') + '" data-star="' + esc(e.id) + '" aria-label="' + (on ? 'Usuń z zapisanych' : 'Zapisz') + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>';
@@ -109,10 +117,30 @@
     return sp.end >= state.today && sp.start <= r[1] && sp.end >= r[0];
   }
 
-  function renderCats() {
+  function cityOk(e) { return state.city === 'all' || cityOf(e) === state.city; }
+
+  function renderCities() {
     var r = rangeFor(state.when), cnt = { all: 0 };
     state.events.forEach(function (e) {
       if (!inRange(e, r)) return;
+      if (state.cat !== 'all' && (CAT[e.category] ? e.category : 'inne') !== state.cat) return;
+      cnt[cityOf(e)] = (cnt[cityOf(e)] || 0) + 1; cnt.all++;
+    });
+    var tile = function (k, name, extra) {
+      var n = cnt[k] || 0;
+      return '<li class="' + (extra || '') + '"><button type="button" data-city="' + k + '" class="' + (state.city === k ? 'on' : '') + (n ? '' : ' zero') + '" aria-pressed="' + (state.city === k) + '">' +
+        '<span class="ci" aria-hidden="true">📍</span><span class="cn">' + name + '</span><span class="cc">' + n + '</span></button></li>';
+    };
+    var html = tile('all', 'Wszystkie miasta', 'full');
+    Object.keys(CITIES).forEach(function (k) { html += tile(k, CITIES[k].s); });
+    $('#cities').innerHTML = html;
+  }
+
+  function renderCats() {
+    renderCities();
+    var r = rangeFor(state.when), cnt = { all: 0 };
+    state.events.forEach(function (e) {
+      if (!inRange(e, r) || !cityOk(e)) return;
       var k = CAT[e.category] ? e.category : 'inne';
       cnt[k] = (cnt[k] || 0) + 1; cnt.all++;
     });
@@ -130,7 +158,7 @@
     var r = rangeFor(state.when);
     var items = state.events.filter(function (e) {
       if (state.cat !== 'all' && (CAT[e.category] ? e.category : 'inne') !== state.cat) return false;
-      return inRange(e, r);
+      return cityOk(e) && inRange(e, r);
     }).sort(sortEvents);
 
     var label = {
@@ -139,11 +167,13 @@
       weekend: r[0] === r[1] ? 'Weekend: ' + niceDate(r[0]) : 'Weekend ' + shortDate(r[0]) + '–' + shortDate(r[1]),
       wszystko: 'Wszystkie nadchodzące'
     }[state.when];
+    if (state.city !== 'all') label += ' · ' + CITIES[state.city].n;
     if (state.cat !== 'all') label += ' · ' + CAT[state.cat].n;
     $('#rangeLabel').textContent = label;
 
     if (!items.length) {
       var btns = '';
+      if (state.city !== 'all') btns += '<button type="button" class="btn ghost" data-city="all">Pokaż wszystkie miasta</button> ';
       if (state.cat !== 'all') btns += '<button type="button" class="btn ghost" data-cat="all">Pokaż wszystkie kategorie</button> ';
       if (state.when !== 'wszystko') btns += '<button type="button" class="btn ghost" data-goto="wszystko">Pokaż wszystkie terminy</button>';
       $('#list').innerHTML = '<div class="empty">Brak wydarzeń w tym terminie' + (state.cat !== 'all' ? ' i kategorii' : '') + '.<br>' + btns + '</div>';
@@ -159,7 +189,7 @@
     });
     flush();
     if (ongoing.length) {
-      html += '<p class="mh">Trwa – wystawy</p>';
+      html += '<p class="mh">Kilkudniowe – jarmarki, wystawy, cykle</p>';
       ongoing.forEach(function (e) { group.push(cardHTML(e, false)); });
       flush();
     }
@@ -217,7 +247,7 @@
       '<h2>' + esc(e.title) + '</h2><p class="hero-d">' + esc(whenText(e)) + '</p>' +
       '<button type="button" class="close" aria-label="Zamknij" data-close>✕</button></div>' +
       '<ul class="info">' +
-      '<li><span class="ii">📍</span><div><b>' + esc(e.place) + '</b>' + (e.address ? '<small>' + esc(e.address) + '</small>' : '') + '</div></li>' +
+      '<li><span class="ii">📍</span><div><b>' + esc(e.place) + '</b><small>' + esc(e.address || CITIES[cityOf(e)].n) + '</small></div></li>' +
       (e.organizer ? '<li><span class="ii">🏛️</span><div><small>Organizator</small>' + esc(e.organizer) + '</div></li>' : '') +
       '<li><span class="ii">🎟️</span><div><small>Wstęp</small>' + esc(e.price || 'sprawdź u organizatora') + '</div></li></ul>' +
       (e.description ? '<p class="desc">' + esc(e.description) + '</p>' : '') +
@@ -323,6 +353,7 @@
       '',
       'Nazwa: ' + g('title'),
       'Data: ' + g('date') + (g('time') ? ', godz. ' + g('time') : ''),
+      'Miasto: ' + (CITIES[g('city')] ? CITIES[g('city')].n : 'inna miejscowość'),
       'Miejsce: ' + g('place'),
       'Kategoria: ' + (CATS[g('category')] || g('category')),
       'Organizator: ' + g('organizer'),
@@ -425,7 +456,7 @@
       return;
     }
     if (ev.target === $('#look')) { closeLook(); return; }
-    var el = ev.target.closest('[data-star],[data-share],[data-ics],[data-close],[data-when],[data-cat],[data-tab],[data-goto],.tile');
+    var el = ev.target.closest('[data-star],[data-share],[data-ics],[data-close],[data-when],[data-city],[data-cat],[data-tab],[data-goto],.tile');
     if (!el) { if (ev.target === $('#detail')) closeDetail(); return; }
     if (el.dataset.star) { ev.stopPropagation(); var e1 = findEvent(el.dataset.star); toggleSaved(e1); if ($('#detail').open) openDetail(e1.id); return; }
     if (el.dataset.share) { share(findEvent(el.dataset.share)); return; }
@@ -434,6 +465,11 @@
     if (el.dataset.when || el.dataset.goto) {
       state.when = el.dataset.when || el.dataset.goto;
       document.querySelectorAll('.seg button').forEach(function (p) { p.classList.toggle('on', p.dataset.when === state.when); });
+      renderCats(); renderList(); return;
+    }
+    if (el.dataset.city) {
+      state.city = (el.dataset.city === state.city && el.closest('#cities')) ? 'all' : el.dataset.city;
+      try { localStorage.setItem('wr_city', state.city); } catch (e2) {}
       renderCats(); renderList(); return;
     }
     if (el.dataset.cat) { state.cat = (el.dataset.cat === state.cat && el.closest('#cats')) ? 'all' : el.dataset.cat; renderCats(); renderList(); return; }
@@ -454,6 +490,7 @@
   var sel = $('#formCat');
   sel.innerHTML = Object.keys(CATS).map(function (k) { return '<option value="' + k + '">' + CATS[k] + '</option>'; }).join('');
   sel.value = 'inne';
+  $('#formCity').innerHTML = Object.keys(CITIES).map(function (k) { return '<option value="' + k + '">' + CITIES[k].n + '</option>'; }).join('') + '<option value="inne">Inna miejscowość</option>';
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!validate(form)) return;
