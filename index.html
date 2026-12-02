@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wydarzenia Radomsko i okolice</title>
+  <meta name="description" content="Co się dzieje w Radomsku? Wydarzenia z oficjalnych stron MDK, MOSiR, muzeum, biblioteki i starostwa – dziś, jutro i w weekend.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wydarzenia">
+  <meta property="og:title" content="Wydarzenia Radomsko i okolice">
+  <meta property="og:description" content="Dziś, jutro, w weekend – wydarzenia z oficjalnych stron instytucji.">
+  <meta property="og:image" content="https://wydarzenia.radomskolastminute.pl/icons/icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <h1>Wydarzenia <span>Radomsko i okolice</span></h1>
+      <button id="installBtn" class="install" hidden>Zainstaluj</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ODKRYWAJ -->
+    <section id="tab-odkrywaj" class="tab" aria-label="Odkrywaj">
+      <div class="when" role="tablist" aria-label="Kiedy">
+        <button class="pill active" data-when="dzis" role="tab">Dziś</button>
+        <button class="pill" data-when="jutro" role="tab">Jutro</button>
+        <button class="pill" data-when="weekend" role="tab">Weekend</button>
+        <button class="pill" data-when="wszystko" role="tab">Wszystko</button>
+      </div>
+      <div class="cats" id="cats" aria-label="Kategorie"></div>
+      <p class="range" id="rangeLabel"></p>
+      <div id="list" class="list" aria-live="polite"></div>
+      <p class="meta" id="meta"></p>
+    </section>
+
+    <!-- ZAPISANE -->
+    <section id="tab-zapisane" class="tab" hidden aria-label="Zapisane">
+      <h2>Zapisane</h2>
+      <p class="hint">Gwiazdka zapisuje wydarzenie na tym telefonie. „Przypomnij” dodaje je do Twojego kalendarza z alarmem.</p>
+      <div id="savedList" class="list"></div>
+      <button id="icsAll" class="btn ghost wide" hidden>Dodaj wszystkie zapisane do kalendarza</button>
+    </section>
+
+    <!-- DODAJ -->
+    <section id="tab-dodaj" class="tab" hidden aria-label="Dodaj wydarzenie">
+      <h2>Zgłoś wydarzenie</h2>
+      <p class="hint">Publikujemy tylko wydarzenia, które mają ogłoszenie na oficjalnej stronie organizatora lub instytucji. Formularz otworzy Twoją pocztę z gotową wiadomością do <b>kontakt@radomskolastminute.pl</b>.</p>
+      <form id="addForm" novalidate>
+        <label>Nazwa wydarzenia*
+          <input name="title" required maxlength="140" autocomplete="off">
+        </label>
+        <div class="row">
+          <label>Data*
+            <input name="date" type="date" required>
+          </label>
+          <label>Godzina
+            <input name="time" type="time">
+          </label>
+        </div>
+        <label>Miejsce i adres*
+          <input name="place" required maxlength="160" placeholder="np. MDK, ul. Brzeźnicka 5, Radomsko">
+        </label>
+        <label>Kategoria
+          <select name="category" id="formCat"></select>
+        </label>
+        <label>Organizator*
+          <input name="organizer" required maxlength="120">
+        </label>
+        <label>Link do oficjalnego ogłoszenia*
+          <input name="source" type="url" required placeholder="https://…">
+        </label>
+        <label>Cena / bilety
+          <input name="price" maxlength="120" placeholder="np. wstęp wolny">
+        </label>
+        <label>Krótki opis
+          <textarea name="description" rows="4" maxlength="600"></textarea>
+        </label>
+        <label>Twój e-mail lub telefon (do pytań)
+          <input name="contact" maxlength="120">
+        </label>
+        <label class="check">
+          <input type="checkbox" name="ok" required>
+          <span>Potwierdzam, że wydarzenie jest prawdziwe i ogłoszone przez organizatora.</span>
+        </label>
+        <p class="err" id="formErr" hidden></p>
+        <button class="btn wide" type="submit">Wyślij e-mailem</button>
+        <button class="btn ghost wide" type="button" id="copyForm">Skopiuj treść zgłoszenia</button>
+        <p class="hint small" id="copyOk" hidden>Skopiowano. Wklej do wiadomości na kontakt@radomskolastminute.pl.</p>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Nawigacja">
+    <button class="tabbtn active" data-tab="odkrywaj"><span aria-hidden="true">🧭</span>Odkrywaj</button>
+    <button class="tabbtn" data-tab="zapisane"><span aria-hidden="true">⭐</span>Zapisane<b id="savedCount" hidden></b></button>
+    <button class="tabbtn" data-tab="dodaj"><span aria-hidden="true">➕</span>Dodaj</button>
+  </nav>
+
+  <dialog id="detail" aria-label="Szczegóły wydarzenia">
+    <div class="sheet" id="detailBody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

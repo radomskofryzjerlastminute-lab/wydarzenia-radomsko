@@ -1,0 +1,295 @@
+{
+  "updated": "2026-12-02",
+  "note": "Tylko wydarzenia potwierdzone na oficjalnych stronach organizatorów. Każde wydarzenie ma pole source (źródło).",
+  "events": [
+    {
+      "id": "mdk-2026-12-03-spotkania-integracyjne",
+      "title": "27. Radomszczańskie Spotkania Integracyjne",
+      "date": "2026-12-03",
+      "time": "10:00",
+      "category": "spotkanie",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Kolejna edycja Radomszczańskich Spotkań Integracyjnych w MDK. Szczegóły w kalendarzu MDK.",
+      "source": {
+        "name": "MDK Radomsko – kalendarz",
+        "url": "https://mdkradomsko.pl/"
+      }
+    },
+    {
+      "id": "pup-2026-12-03-niepelnosprawni-rynek-pracy",
+      "title": "Spotkanie „Niepełnosprawni na radomszczańskim rynku pracy”",
+      "date": "2026-12-03",
+      "time": null,
+      "category": "spotkanie",
+      "place": "Restauracja Metalurgia",
+      "address": "Radomsko",
+      "organizer": "Powiatowy Urząd Pracy w Radomsku",
+      "price": null,
+      "description": "Spotkanie informacyjne dla pracodawców i przedsiębiorców, którzy zatrudniają lub planują zatrudnić osoby z niepełnosprawnościami. Godzina – w ogłoszeniu starostwa.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-5968-spotkanie_informacyjne_niepelnosprawni.html"
+      }
+    },
+    {
+      "id": "mosir-2026-12-04-turniej-mikolajkowy",
+      "title": "Mikołajkowy Turniej Gier i Zabaw o Puchar Prezydenta Miasta Radomska",
+      "date": "2026-12-04",
+      "time": "09:30",
+      "category": "sport",
+      "place": "Publiczna Szkoła Podstawowa nr 6",
+      "address": "ul. Św. Jadwigi Królowej 20, Radomsko",
+      "organizer": "Miasto Radomsko, SZS Radomsko, MOSiR Radomsko",
+      "price": null,
+      "description": "Świąteczne zawody sprawnościowe dla drużyn uczniów klas IV szkół podstawowych z Radomska (rocznik 2016). Regulamin w ogłoszeniu MOSiR.",
+      "source": {
+        "name": "MOSiR Radomsko",
+        "url": "https://mosir-radomsko.pl/aktualnosci/402-mikolajkowy-turniej-gier-i-zabaw-o-puchar-prezydenta-miasta-radomska"
+      }
+    },
+    {
+      "id": "muzeum-2026-12-04-wernisaz-michalscy",
+      "title": "Wernisaż wystawy malarstwa Pawła i Stanisława Michalskich",
+      "date": "2026-12-04",
+      "time": "17:00",
+      "category": "wystawa",
+      "place": "Galeria Muzeum Regionalnego",
+      "address": "ul. Narutowicza 1, Radomsko",
+      "organizer": "Muzeum Regionalne im. S. Sankowskiego",
+      "price": "Wstęp wolny",
+      "description": "Otwarcie wystawy czasowej z obrazami Pawła i Stanisława Michalskich.",
+      "source": {
+        "name": "Muzeum Regionalne w Radomsku",
+        "url": "https://muzeum.radomsko.pl/wernisaz-wystawy-malarstwa-pawla-i-stanislawa-michalskich-04-12-2026-r-piatek/"
+      }
+    },
+    {
+      "id": "mdk-2026-12-04-przywracanie-porzadku",
+      "title": "Przywracanie porządku",
+      "date": "2026-12-04",
+      "time": "18:00",
+      "category": "inne",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Wydarzenie z kalendarza MDK. Plakat i szczegóły na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/04-12-2026r-przywracnie-porzadku/"
+      }
+    },
+    {
+      "id": "mdk-2026-12-05-ojczyzna-w-sercu",
+      "title": "„Ojczyzna w sercu” – koncert pieśni patriotycznych",
+      "date": "2026-12-05",
+      "time": "17:00",
+      "category": "koncert",
+      "place": "MDK – sala widowiskowa",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "Stowarzyszenie Muzyki Chóralnej Cantabile",
+      "price": null,
+      "description": "Wystąpią: Cantabile (dyr. Aleksandra Łabęcka), Chór Con Amore (dyr. Michał Kiepura), uczniowie PSM I st. im. G. Bacewicz w Radomsku oraz zaproszeni soliści.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-6009-koncert_piesni_patriotycznych_pt.html"
+      }
+    },
+    {
+      "id": "mdk-2026-12-06-radomsko-w-obrazach-i-muzyce",
+      "title": "„Radomsko w obrazach i muzyce” – koncert na urodziny miasta",
+      "date": "2026-12-06",
+      "time": "18:00",
+      "category": "koncert",
+      "place": "MDK – sala widowiskowa",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "Towarzystwo Śpiewacze im. S. Moniuszki",
+      "price": null,
+      "description": "Chór Moniuszkowców z muzykami. W programie m.in. kantata „Clamor Meus” napisana na jubileusz miasta oraz utwory Stanisława Imienińskiego.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-6006-radomszczanskie_spotkania_z_muzyka.html"
+      }
+    },
+    {
+      "id": "mosir-2026-12-06-sauna",
+      "title": "Seanse saunowe w Aquarze",
+      "date": "2026-12-06",
+      "time": "19:00",
+      "category": "sport",
+      "place": "Aquara – strefa saun",
+      "address": "ul. Św. Jadwigi Królowej 22, Radomsko",
+      "organizer": "MOSiR Radomsko",
+      "price": null,
+      "description": "Seanse o 19:00, 19:45 i 20:30. Zapisy w kasie Aquary, liczba miejsc ograniczona. Weź co najmniej dwa ręczniki.",
+      "source": {
+        "name": "MOSiR Radomsko",
+        "url": "https://mosir-radomsko.pl/aktualnosci/401-seanse-saunowe-w-aquara-grudzien-2026"
+      }
+    },
+    {
+      "id": "mosir-2026-12-13-sauna",
+      "title": "Seanse saunowe w Aquarze",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "category": "sport",
+      "place": "Aquara – strefa saun",
+      "address": "ul. Św. Jadwigi Królowej 22, Radomsko",
+      "organizer": "MOSiR Radomsko",
+      "price": null,
+      "description": "Seanse o 19:00, 19:45 i 20:30. Zapisy w kasie Aquary, liczba miejsc ograniczona. Weź co najmniej dwa ręczniki.",
+      "source": {
+        "name": "MOSiR Radomsko",
+        "url": "https://mosir-radomsko.pl/aktualnosci/401-seanse-saunowe-w-aquara-grudzien-2026"
+      }
+    },
+    {
+      "id": "mbp-2026-bibliothema-4",
+      "title": "Wystawa „Bibliothema 4. Typografia Andrzeja Tomaszewskiego”",
+      "date": null,
+      "endDate": "2026-12-18",
+      "time": null,
+      "category": "wystawa",
+      "place": "Miejska Biblioteka Publiczna",
+      "address": "ul. Narutowicza 4, Radomsko",
+      "organizer": "Muzeum Drukarstwa Rodziny Kamińskich i MBP w Radomsku",
+      "price": null,
+      "description": "Wystawa o typografii – o tym, jak krój pisma i układ liter niosą znaczenie. Do obejrzenia w godzinach pracy biblioteki, do 18 grudnia.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-5977-typografia_sztuka_i_pasja_zamkniete_w.html"
+      }
+    },
+    {
+      "id": "mdk-2026-12-16-uniatowski",
+      "title": "Sławek Uniatowski – Magic Christmas Jazz Night",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na unikultura.pl",
+      "description": "Świąteczne przeboje w jazzowych aranżacjach.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/16-12-2026-slawek-uniatowski/"
+      }
+    },
+    {
+      "id": "mosir-2026-12-20-sauna",
+      "title": "Seanse saunowe w Aquarze",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "category": "sport",
+      "place": "Aquara – strefa saun",
+      "address": "ul. Św. Jadwigi Królowej 22, Radomsko",
+      "organizer": "MOSiR Radomsko",
+      "price": null,
+      "description": "Seanse o 19:00, 19:45 i 20:30. Zapisy w kasie Aquary, liczba miejsc ograniczona. Weź co najmniej dwa ręczniki.",
+      "source": {
+        "name": "MOSiR Radomsko",
+        "url": "https://mosir-radomsko.pl/aktualnosci/401-seanse-saunowe-w-aquara-grudzien-2026"
+      }
+    },
+    {
+      "id": "mdk-2026-12-27-forrest-gump",
+      "title": "Hollywood Classics reloaded: „Forrest Gump”",
+      "date": "2026-12-27",
+      "time": "17:00",
+      "category": "kino",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko / Stowarzyszenie Kin Studyjnych",
+      "price": "Bilety na bilety24.pl, kasa tel. 519 144 508",
+      "description": "Klasyka kina w cyklu Hollywood Classics reloaded.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/hollywood-classics-reloaded/"
+      }
+    },
+    {
+      "id": "mdk-2026-12-31-sylwester-dabrowska",
+      "title": "Koncert Sylwestrowy Kasi Dąbrowskiej z zespołem",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na bilety24.pl",
+      "description": "Amerykańskie standardy w swingowo-jazzowym klimacie, m.in. „Feeling Good” i „Night and Day”.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/31-12-2026r-koncert-sylwestrowy-kasi-dabrowskiej-z-zespolem/"
+      }
+    },
+    {
+      "id": "mdk-2027-01-03-orkiestra-karnawalowa",
+      "title": "Radomszczańska Orkiestra Karnawałowa – Piotr Gładki",
+      "date": "2027-01-03",
+      "time": "19:30",
+      "category": "koncert",
+      "place": "MDK – sala widowiskowa",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na bilety24.pl",
+      "description": "Premierowy koncert nowej orkiestry prowadzonej przez skrzypka Piotra Gładkiego, z sopranistką Aleksandrą Olczyk. Strauss, Lehár, Gounod.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/03-01-2027-koncert-radomnszczanskiej-orkiestry-karnawalowej-p-gladki/"
+      }
+    },
+    {
+      "id": "mdk-2027-01-10-notting-hill",
+      "title": "Hollywood Classics reloaded: „Notting Hill”",
+      "date": "2027-01-10",
+      "time": "17:00",
+      "category": "kino",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko / Stowarzyszenie Kin Studyjnych",
+      "price": "Bilety na bilety24.pl",
+      "description": "Klasyka kina w cyklu Hollywood Classics reloaded.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/hollywood-classics-reloaded/"
+      }
+    },
+    {
+      "id": "mdk-2027-01-15-ani-mru-mru",
+      "title": "Kabaret Ani Mru Mru",
+      "date": "2027-01-15",
+      "time": null,
+      "category": "teatr",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Występ kabaretu w MDK. Godzina i bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/15-01-2027-kabaret-ani-mru-mru/"
+      }
+    },
+    {
+      "id": "mdk-2027-01-30-koncert-wiedenski",
+      "title": "Koncert Wiedeński z gwiazdami",
+      "date": "2027-01-30",
+      "time": null,
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Noworoczny koncert w MDK. Godzina i bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/30-01-2027r-koncert-wiedenski-z-gwiazdami/"
+      }
+    }
+  ]
+}
