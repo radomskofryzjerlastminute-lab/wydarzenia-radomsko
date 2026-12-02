@@ -7,17 +7,19 @@
   var SITE = 'https://wydarzenia.radomskolastminute.pl/';
   var LS_KEY = 'wr_saved_v1';
 
-  var CATS = {
-    koncert: '🎵 Koncerty',
-    teatr: '🎭 Teatr i kabaret',
-    wystawa: '🖼️ Wystawy',
-    kino: '🎬 Kino',
-    sport: '🏃 Sport i rekreacja',
-    dzieci: '🧸 Dla dzieci',
-    spotkanie: '💬 Spotkania',
-    warsztaty: '✂️ Warsztaty',
-    inne: '✨ Inne'
+  var CAT = {
+    koncert:   { i: '🎵', n: 'Koncerty', c: '#7c3aed' },
+    teatr:     { i: '🎭', n: 'Teatr i kabaret', c: '#db2777' },
+    wystawa:   { i: '🖼️', n: 'Wystawy', c: '#0e7490' },
+    kino:      { i: '🎬', n: 'Kino', c: '#ea580c' },
+    sport:     { i: '🏃', n: 'Sport i rekreacja', c: '#2563eb' },
+    dzieci:    { i: '🧸', n: 'Dla dzieci', c: '#ca8a04' },
+    spotkanie: { i: '💬', n: 'Spotkania', c: '#16a34a' },
+    warsztaty: { i: '✂️', n: 'Warsztaty', c: '#a16207' },
+    inne:      { i: '✨', n: 'Inne', c: '#64748b' }
   };
+  var CATS = {}; Object.keys(CAT).forEach(function (k) { CATS[k] = CAT[k].i + ' ' + CAT[k].n; });
+  function cat(e) { return CAT[e.category] || CAT.inne; }
   var DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
   var DAYS_SHORT = ['nd', 'pn', 'wt', 'śr', 'czw', 'pt', 'sb'];
   var MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
@@ -87,13 +89,13 @@
     var box;
     if (isOngoing(e)) box = '<b>🖼️</b><small>do ' + shortDate(span(e).end) + '</small>';
     else if (showDay) box = '<b>' + shortDate(e.date) + '</b><small>' + DAYS_SHORT[dow(e.date)] + (e.time ? ' ' + e.time : '') + '</small>';
-    else box = '<b>' + (e.time || '—') + '</b><small>' + (e.time ? DAYS_SHORT[dow(e.date)] : 'godz. u org.') + '</small>';
-    var on = isSaved(e.id);
-    return '<div class="card" role="button" tabindex="0" data-id="' + esc(e.id) + '">' +
-      '<div class="when-box">' + box + '</div>' +
-      '<div class="card-main"><h3>' + esc(e.title) + '</h3><p>' + esc(e.place) + '</p>' +
-      '<span class="tag">' + esc(CATS[e.category] || CATS.inne) + '</span></div>' +
-      '<button class="star' + (on ? ' on' : '') + '" data-star="' + esc(e.id) + '" aria-label="' + (on ? 'Usuń z zapisanych' : 'Zapisz') + '">' + (on ? '★' : '☆') + '</button>' +
+    else box = '<b>' + (e.time || '🕒') + '</b><small>' + (e.time ? DAYS_SHORT[dow(e.date)] : 'godz. u org.') + '</small>';
+    var on = isSaved(e.id), c = cat(e);
+    return '<div class="tile" role="button" tabindex="0" data-id="' + esc(e.id) + '" style="--c:' + c.c + '">' +
+      '<div class="dd">' + box + '</div>' +
+      '<div class="tb"><b>' + esc(e.title) + '</b><small>📍 ' + esc(e.place) + '</small>' +
+      '<span class="cat">' + c.i + ' ' + esc(c.n) + '</span></div>' +
+      '<button type="button" class="star' + (on ? ' on' : '') + '" data-star="' + esc(e.id) + '" aria-label="' + (on ? 'Usuń z zapisanych' : 'Zapisz') + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>';
   }
 
@@ -102,48 +104,64 @@
     return A < B ? -1 : A > B ? 1 : 0;
   }
 
+  function inRange(e, r) {
+    var sp = span(e);
+    return sp.end >= state.today && sp.start <= r[1] && sp.end >= r[0];
+  }
+
   function renderCats() {
-    var present = {};
-    state.events.forEach(function (e) { present[e.category || 'inne'] = true; });
-    var html = '<button class="chip' + (state.cat === 'all' ? ' active' : '') + '" data-cat="all">Wszystkie</button>';
-    Object.keys(CATS).forEach(function (k) {
-      if (present[k]) html += '<button class="chip' + (state.cat === k ? ' active' : '') + '" data-cat="' + k + '">' + CATS[k] + '</button>';
+    var r = rangeFor(state.when), cnt = { all: 0 };
+    state.events.forEach(function (e) {
+      if (!inRange(e, r)) return;
+      var k = CAT[e.category] ? e.category : 'inne';
+      cnt[k] = (cnt[k] || 0) + 1; cnt.all++;
     });
+    var tile = function (k, icon, name) {
+      var n = cnt[k] || 0;
+      return '<li><button type="button" data-cat="' + k + '" class="' + (state.cat === k ? 'on' : '') + (n ? '' : ' zero') + '" aria-pressed="' + (state.cat === k) + '">' +
+        '<span class="ci" aria-hidden="true">' + icon + '</span><span class="cn">' + name + '</span><span class="cc">' + n + '</span></button></li>';
+    };
+    var html = tile('all', '📅', 'Wszystkie');
+    Object.keys(CAT).forEach(function (k) { html += tile(k, CAT[k].i, CAT[k].n); });
     $('#cats').innerHTML = html;
   }
 
   function renderList() {
     var r = rangeFor(state.when);
     var items = state.events.filter(function (e) {
-      var s = span(e);
-      if (s.end < state.today) return false;
-      if (state.cat !== 'all' && (e.category || 'inne') !== state.cat) return false;
-      return s.start <= r[1] && s.end >= r[0];
+      if (state.cat !== 'all' && (CAT[e.category] ? e.category : 'inne') !== state.cat) return false;
+      return inRange(e, r);
     }).sort(sortEvents);
 
     var label = {
       dzis: 'Dziś, ' + niceDate(r[0]),
       jutro: 'Jutro, ' + niceDate(r[0]),
-      weekend: r[0] === r[1] ? 'Weekend: ' + niceDate(r[0]) : 'Weekend: ' + shortDate(r[0]) + '–' + shortDate(r[1]),
+      weekend: r[0] === r[1] ? 'Weekend: ' + niceDate(r[0]) : 'Weekend ' + shortDate(r[0]) + '–' + shortDate(r[1]),
       wszystko: 'Wszystkie nadchodzące'
     }[state.when];
+    if (state.cat !== 'all') label += ' · ' + CAT[state.cat].n;
     $('#rangeLabel').textContent = label;
 
     if (!items.length) {
-      var next = state.when !== 'wszystko' ? '<br><button class="btn ghost" data-goto="wszystko">Pokaż wszystkie nadchodzące</button>' : '';
-      $('#list').innerHTML = '<div class="empty">Brak wydarzeń w tym terminie' + (state.cat !== 'all' ? ' i kategorii' : '') + '.' + next + '</div>';
+      var btns = '';
+      if (state.cat !== 'all') btns += '<button type="button" class="btn ghost" data-cat="all">Pokaż wszystkie kategorie</button> ';
+      if (state.when !== 'wszystko') btns += '<button type="button" class="btn ghost" data-goto="wszystko">Pokaż wszystkie terminy</button>';
+      $('#list').innerHTML = '<div class="empty">Brak wydarzeń w tym terminie' + (state.cat !== 'all' ? ' i kategorii' : '') + '.<br>' + btns + '</div>';
       return;
     }
 
     var ongoing = items.filter(isOngoing), single = items.filter(function (e) { return !isOngoing(e); });
-    var html = '', multiDay = r[0] !== r[1], last = null;
+    var multiDay = r[0] !== r[1], html = '', group = [], last = null;
+    var flush = function () { if (group.length) html += '<div class="tiles">' + group.join('') + '</div>'; group = []; };
     single.forEach(function (e) {
-      if (multiDay && e.date !== last) { html += '<div class="daylabel">' + niceDate(e.date) + '</div>'; last = e.date; }
-      html += cardHTML(e, false);
+      if (multiDay && e.date !== last) { flush(); html += '<p class="mh">' + niceDate(e.date) + '</p>'; last = e.date; }
+      group.push(cardHTML(e, false));
     });
+    flush();
     if (ongoing.length) {
-      html += '<div class="daylabel">Trwa – wystawy</div>';
-      ongoing.forEach(function (e) { html += cardHTML(e, false); });
+      html += '<p class="mh">Trwa – wystawy</p>';
+      ongoing.forEach(function (e) { group.push(cardHTML(e, false)); });
+      flush();
     }
     $('#list').innerHTML = html;
   }
@@ -161,16 +179,16 @@
     $('#icsAll').hidden = future.length < 2;
 
     if (!list.length) {
-      $('#savedList').innerHTML = '<div class="empty">Nic jeszcze nie zapisano.<br>Stuknij ☆ przy wydarzeniu w zakładce Odkrywaj.</div>';
+      $('#savedList').innerHTML = '<div class="empty">Nic jeszcze nie zapisano.<br>Stuknij ☆ przy wydarzeniu w zakładce Odkrywaj.<br><button type="button" class="btn" data-tab="odkrywaj">🧭 Odkrywaj wydarzenia</button></div>';
       return;
     }
-    var html = future.map(function (e) { return cardHTML(e, true); }).join('');
-    if (past.length) html += '<div class="daylabel">Minione</div>' + past.map(function (e) { return cardHTML(e, true); }).join('');
+    var html = '<div class="tiles">' + future.map(function (e) { return cardHTML(e, true); }).join('') + '</div>';
+    if (past.length) html += '<p class="mh">Minione</p><div class="tiles">' + past.map(function (e) { return cardHTML(e, true); }).join('') + '</div>';
     $('#savedList').innerHTML = html;
   }
 
   function renderMeta() {
-    if (state.updated) $('#meta').innerHTML = 'Dane z oficjalnych stron: MDK, MOSiR, Muzeum Regionalne, MBP, Starostwo.<br>Aktualizacja: ' + esc(niceDate(state.updated)) + '. Zawsze sprawdź szczegóły u organizatora.';
+    if (state.updated) $('#akt').textContent = ' Wydarzenia zaktualizowane ' + shortDate(state.updated) + '.' + state.updated.slice(0, 4) + '.';
   }
 
   function renderAll() { renderCats(); renderList(); renderSaved(); }
@@ -193,21 +211,22 @@
     var opts = timed
       ? '<option value="-P1D">1 dzień wcześniej</option><option value="-PT2H" selected>2 godziny wcześniej</option><option value="-PT30M">30 minut wcześniej</option><option value="">bez alarmu</option>'
       : '<option value="-PT15H" selected>dzień wcześniej o 9:00</option><option value="PT8H">tego dnia o 8:00</option><option value="">bez alarmu</option>';
+    var c = cat(e);
     var html =
-      '<button class="close" aria-label="Zamknij" data-close>✕</button>' +
-      '<span class="tag">' + esc(CATS[e.category] || CATS.inne) + '</span>' +
-      '<h2>' + esc(e.title) + '</h2>' +
-      '<dl><dt>Kiedy</dt><dd>' + esc(whenText(e)) + '</dd>' +
-      '<dt>Gdzie</dt><dd>' + esc(e.place) + (e.address ? '<br><small>' + esc(e.address) + '</small>' : '') + '</dd>' +
-      (e.organizer ? '<dt>Organizator</dt><dd>' + esc(e.organizer) + '</dd>' : '') +
-      '<dt>Wstęp</dt><dd>' + esc(e.price || 'sprawdź u organizatora') + '</dd></dl>' +
-      (e.description ? '<p>' + esc(e.description) + '</p>' : '') +
-      '<div class="btns"><button class="btn' + (on ? '' : ' ghost') + '" data-star="' + esc(e.id) + '">' + (on ? '★ Zapisane' : '☆ Zapisz') + '</button>' +
-      '<button class="btn ghost" data-share="' + esc(e.id) + '">Udostępnij</button></div>' +
-      '<div class="remind"><label>Przypomnienie w kalendarzu<select id="alarm">' + opts + '</select></label>' +
-      '<button class="btn wide" data-ics="' + esc(e.id) + '">📅 Przypomnij (plik .ics)</button>' +
+      '<div class="hero"><p class="hero-k">' + c.i + ' ' + esc(c.n) + '</p>' +
+      '<h2>' + esc(e.title) + '</h2><p class="hero-d">' + esc(whenText(e)) + '</p>' +
+      '<button type="button" class="close" aria-label="Zamknij" data-close>✕</button></div>' +
+      '<ul class="info">' +
+      '<li><span class="ii">📍</span><div><b>' + esc(e.place) + '</b>' + (e.address ? '<small>' + esc(e.address) + '</small>' : '') + '</div></li>' +
+      (e.organizer ? '<li><span class="ii">🏛️</span><div><small>Organizator</small>' + esc(e.organizer) + '</div></li>' : '') +
+      '<li><span class="ii">🎟️</span><div><small>Wstęp</small>' + esc(e.price || 'sprawdź u organizatora') + '</div></li></ul>' +
+      (e.description ? '<p class="desc">' + esc(e.description) + '</p>' : '') +
+      '<div class="acts"><button type="button" class="btn' + (on ? '' : ' ghost') + '" data-star="' + esc(e.id) + '">' + (on ? '★ Zapisane' : '☆ Zapisz') + '</button>' +
+      '<button type="button" class="btn ghost" data-share="' + esc(e.id) + '">📤 Udostępnij</button></div>' +
+      '<div class="rem"><label class="lbl">🔔 Przypomnienie w kalendarzu<select class="sel" id="alarm">' + opts + '</select></label>' +
+      '<button type="button" class="btn wide" data-ics="' + esc(e.id) + '">📅 Przypomnij</button>' +
       '<a class="btn ghost wide" target="_blank" rel="noopener" href="' + esc(googleCalUrl(e)) + '">Dodaj w Kalendarzu Google</a></div>' +
-      '<p class="source">Źródło: <a href="' + esc(e.source && e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source && e.source.name) + '</a></p>';
+      '<p class="src">Źródło: <a href="' + esc(e.source && e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source && e.source.name) + '</a></p>';
     $('#detailBody').innerHTML = html;
     var dlg = $('#detail');
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
@@ -326,11 +345,61 @@
     err.hidden = true; return true;
   }
 
+  /* ---------- wygląd: motywy i tła ---------- */
+  var LOOK_KEY = 'wr_look';
+  // sw = kolory na podglądzie: nagłówek, przyciski, akcent
+  var THEMES = [
+    { id: 'zielony',    n: 'Klasyczny',          d: 'Zieleń jak w „Kiedy wywóz?”',           sw: ['#14532d', '#166534', '#facc15'] },
+    { id: 'scena',      n: 'Scena MDK',          d: 'Teatralna kurtyna i złote reflektory',  sw: ['#5e1010', '#8b1a1a', '#f2b632'] },
+    { id: 'koncert',    n: 'Koncert nocą',       d: 'Fiolet i róż scenicznych świateł',      sw: ['#2e1065', '#5b21b6', '#f472b6'] },
+    { id: 'ratusz',     n: 'Muzeum w ratuszu',   d: 'Cegła, sepia i stare fotografie',       sw: ['#5a2d0c', '#7c3f12', '#e0b062'] },
+    { id: 'aquara',     n: 'Aquara',             d: 'Błękit basenu i sportu',                sw: ['#0c4a6e', '#0b6a9a', '#5eead4'] },
+    { id: 'jarmark',    n: 'Świąteczny jarmark', d: 'Czerwień, choinkowa zieleń i złoto',    sw: ['#b91c1c', '#15803d', '#fbbf24'] },
+    { id: 'biblioteka', n: 'Biblioteka',         d: 'Granat okładek i ciepłe światło lampy', sw: ['#172554', '#1e3a8a', '#fcd34d'] },
+    { id: 'stadion',    n: 'Stadion',            d: 'Wieczorny mecz i jasna murawa',         sw: ['#111827', '#0f5132', '#a3e635'] }
+  ];
+  var BGS = [
+    { id: 'jasne',   n: 'Jasne',   c: '#f3f5f1' },
+    { id: 'kremowe', n: 'Kremowe', c: '#f6efe0' },
+    { id: 'bialy',   n: 'Białe',   c: '#ffffff' },
+    { id: 'ciemne',  n: 'Ciemne',  c: '#1b1f1c' },
+    { id: 'noc',     n: 'Noc',     c: '#000000' },
+    { id: 'auto',    n: 'Jak telefon', c: 'linear-gradient(135deg,#f3f5f1 50%,#1b1f1c 50%)' }
+  ];
+  function getLook() { try { return JSON.parse(localStorage.getItem(LOOK_KEY)) || {}; } catch (e) { return {}; } }
+  function applyLook(l) {
+    var t = l.t || 'zielony', b = l.b || 'jasne', d = document.documentElement;
+    if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
+    d.setAttribute('data-theme', t); d.setAttribute('data-bg', b);
+    var th = THEMES.filter(function (x) { return x.id === t; })[0] || THEMES[0];
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', th.sw[0]);
+  }
+  function saveLook(l) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(l)); } catch (e) {} applyLook(l); renderLook(); }
+  function renderLook() {
+    var l = getLook(), t = l.t || 'zielony', b = l.b || 'jasne';
+    $('#themes').innerHTML = THEMES.map(function (x) {
+      return '<li><button type="button" data-theme-set="' + x.id + '" class="' + (x.id === t ? 'on' : '') + '" aria-pressed="' + (x.id === t) + '">' +
+        '<span class="sw" aria-hidden="true"><i style="background:' + x.sw[0] + '"></i><i style="background:' + x.sw[1] + '"></i><i style="background:' + x.sw[2] + '"></i></span>' +
+        '<span class="tn">' + esc(x.n) + '</span><span class="td">' + esc(x.d) + '</span></button></li>';
+    }).join('');
+    $('#bgs').innerHTML = BGS.map(function (x) {
+      return '<li><button type="button" data-bg-set="' + x.id + '" class="' + (x.id === b ? 'on' : '') + '" aria-pressed="' + (x.id === b) + '">' +
+        '<span class="dot" style="background:' + x.c + '"></span>' + esc(x.n) + '</button></li>';
+    }).join('');
+  }
+  function openLook() { renderLook(); var d = $('#look'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } }
+  function closeLook() { var d = $('#look'); if (d.open) d.close ? d.close() : d.removeAttribute('open'); }
+  applyLook(getLook());
+  matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (getLook().b === 'auto') applyLook(getLook()); });
+
   /* ---------- zakładki ---------- */
+  var VIEWS = { odkrywaj: 'vOdkrywaj', zapisane: 'vZapisane', dodaj: 'vDodaj' };
   function showTab(name) {
-    ['odkrywaj', 'zapisane', 'dodaj'].forEach(function (t) {
-      $('#tab-' + t).hidden = t !== name;
-      document.querySelector('.tabbtn[data-tab="' + t + '"]').classList.toggle('active', t === name);
+    Object.keys(VIEWS).forEach(function (t) {
+      $('#' + VIEWS[t]).hidden = t !== name;
+      var b = document.querySelector('.tabbar [data-tab="' + t + '"]');
+      b.classList.toggle('on', t === name);
+      if (t === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     window.scrollTo(0, 0);
   }
@@ -343,7 +412,19 @@
 
   /* ---------- zdarzenia ---------- */
   document.addEventListener('click', function (ev) {
-    var el = ev.target.closest('[data-star],[data-share],[data-ics],[data-close],[data-when],[data-cat],[data-tab],[data-goto],.card');
+    var lk = ev.target.closest('[data-look],[data-lookclose],[data-theme-set],[data-bg-set],#lookReset');
+    if (lk) {
+      ev.preventDefault();
+      var l = getLook();
+      if (lk.hasAttribute('data-look')) openLook();
+      else if (lk.hasAttribute('data-lookclose')) closeLook();
+      else if (lk.dataset.themeSet) { l.t = lk.dataset.themeSet; saveLook(l); }
+      else if (lk.dataset.bgSet) { l.b = lk.dataset.bgSet; saveLook(l); }
+      else { saveLook({}); toast('Przywrócono domyślny wygląd'); }
+      return;
+    }
+    if (ev.target === $('#look')) { closeLook(); return; }
+    var el = ev.target.closest('[data-star],[data-share],[data-ics],[data-close],[data-when],[data-cat],[data-tab],[data-goto],.tile');
     if (!el) { if (ev.target === $('#detail')) closeDetail(); return; }
     if (el.dataset.star) { ev.stopPropagation(); var e1 = findEvent(el.dataset.star); toggleSaved(e1); if ($('#detail').open) openDetail(e1.id); return; }
     if (el.dataset.share) { share(findEvent(el.dataset.share)); return; }
@@ -351,15 +432,15 @@
     if (el.hasAttribute('data-close')) { closeDetail(); return; }
     if (el.dataset.when || el.dataset.goto) {
       state.when = el.dataset.when || el.dataset.goto;
-      document.querySelectorAll('.pill').forEach(function (p) { p.classList.toggle('active', p.dataset.when === state.when); });
-      renderList(); return;
+      document.querySelectorAll('.seg button').forEach(function (p) { p.classList.toggle('on', p.dataset.when === state.when); });
+      renderCats(); renderList(); return;
     }
-    if (el.dataset.cat) { state.cat = el.dataset.cat; renderCats(); renderList(); return; }
-    if (el.dataset.tab) { showTab(el.dataset.tab); return; }
-    if (el.classList.contains('card')) openDetail(el.dataset.id);
+    if (el.dataset.cat) { state.cat = (el.dataset.cat === state.cat && el.closest('#cats')) ? 'all' : el.dataset.cat; renderCats(); renderList(); return; }
+    if (el.dataset.tab) { ev.preventDefault(); showTab(el.dataset.tab); return; }
+    if (el.classList.contains('tile')) openDetail(el.dataset.id);
   });
   document.addEventListener('keydown', function (ev) {
-    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('card')) { ev.preventDefault(); openDetail(ev.target.dataset.id); }
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('tile')) { ev.preventDefault(); openDetail(ev.target.dataset.id); }
   });
   $('#detail').addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
 
@@ -386,8 +467,10 @@
   });
 
   // instalacja (Android / Chrome)
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#instCard').hidden = true;
   var deferred;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+  window.addEventListener('appinstalled', function () { $('#instCard').hidden = true; });
   $('#installBtn').addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred = null; $('#installBtn').hidden = true; });
 
   /* ---------- start ---------- */

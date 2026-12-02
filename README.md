@@ -107,6 +107,7 @@ Opisy pisz własnymi słowami, krótko, bez kopiowania całych akapitów z ogło
 
 ## Część 5. Zmiana wyglądu lub kodu
 
+- **Motywy i tło**: użytkownik wybiera je przyciskiem 🎨 Wygląd w nagłówku albo linkiem w stopce. Dostępne motywy to Klasyczny, Scena MDK, Koncert nocą, Muzeum w ratuszu, Aquara, Świąteczny jarmark, Biblioteka i Stadion. Tła: Jasne, Kremowe, Białe, Ciemne, Noc i Jak telefon. Wybór zapisuje się na urządzeniu. Nowy motyw dodasz, kopiując jeden blok `[data-theme="..."]` na początku `styles.css` i dopisując go do listy `THEMES` w `app.js`.
 - **Kolory**: na początku pliku `styles.css` (`--accent` to kolor główny). Tam dopasujesz wygląd do „Kiedy wywóz?”.
 - Po każdej zmianie w `app.js`, `styles.css` lub `index.html` zmień też wersję w pierwszej linii `sw.js`, np. `v1-2026-12-02` na `v2-2027-01-10`. Bez tego telefony z zainstalowaną aplikacją mogą przez jakiś czas pokazywać starą wersję. Przy zmianie samego `events.json` nie trzeba tego robić.
 - **Podgląd na innej dacie** (do testów): dopisz do adresu `?dzis=2026-12-05`.
