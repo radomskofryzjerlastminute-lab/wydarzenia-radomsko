@@ -349,7 +349,8 @@
   var LOOK_KEY = 'wr_look';
   // sw = kolory na podglądzie: nagłówek, przyciski, akcent
   var THEMES = [
-    { id: 'zielony',    n: 'Klasyczny',          d: 'Zieleń jak w „Kiedy wywóz?”',           sw: ['#14532d', '#166534', '#facc15'] },
+    { id: 'radosny',    n: 'Radosny',            d: 'Fiolet, róż i pomarańcz jak na naklejkach', sw: ['#7c3aed', '#db2777', '#f97316'] },
+    { id: 'zielony',    n: 'Klasyczny',          d: 'Spokojna zieleń parku',                sw: ['#14532d', '#166534', '#facc15'] },
     { id: 'scena',      n: 'Scena MDK',          d: 'Teatralna kurtyna i złote reflektory',  sw: ['#5e1010', '#8b1a1a', '#f2b632'] },
     { id: 'koncert',    n: 'Koncert nocą',       d: 'Fiolet i róż scenicznych świateł',      sw: ['#2e1065', '#5b21b6', '#f472b6'] },
     { id: 'ratusz',     n: 'Muzeum w ratuszu',   d: 'Cegła, sepia i stare fotografie',       sw: ['#5a2d0c', '#7c3f12', '#e0b062'] },
@@ -368,7 +369,7 @@
   ];
   function getLook() { try { return JSON.parse(localStorage.getItem(LOOK_KEY)) || {}; } catch (e) { return {}; } }
   function applyLook(l) {
-    var t = l.t || 'zielony', b = l.b || 'jasne', d = document.documentElement;
+    var t = l.t || 'radosny', b = l.b || 'jasne', d = document.documentElement;
     if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
     d.setAttribute('data-theme', t); d.setAttribute('data-bg', b);
     var th = THEMES.filter(function (x) { return x.id === t; })[0] || THEMES[0];
@@ -376,7 +377,7 @@
   }
   function saveLook(l) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(l)); } catch (e) {} applyLook(l); renderLook(); }
   function renderLook() {
-    var l = getLook(), t = l.t || 'zielony', b = l.b || 'jasne';
+    var l = getLook(), t = l.t || 'radosny', b = l.b || 'jasne';
     $('#themes').innerHTML = THEMES.map(function (x) {
       return '<li><button type="button" data-theme-set="' + x.id + '" class="' + (x.id === t ? 'on' : '') + '" aria-pressed="' + (x.id === t) + '">' +
         '<span class="sw" aria-hidden="true"><i style="background:' + x.sw[0] + '"></i><i style="background:' + x.sw[1] + '"></i><i style="background:' + x.sw[2] + '"></i></span>' +
