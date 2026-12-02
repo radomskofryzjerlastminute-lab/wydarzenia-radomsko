@@ -19,10 +19,10 @@ Bez serwera, bez bazy danych, bez mapy. Wszystkie wydarzenia są w jednym pliku:
    - Nie zaznaczaj „Add a README”.
    - Kliknij **Create repository**.
 3. Na stronie nowego repozytorium kliknij link **uploading an existing file**.
-4. Otwórz rozpakowany folder `wydarzenia-radomsko`, **zaznacz wszystko w środku** (Ctrl+A / Cmd+A) i przeciągnij do okna przeglądarki. Folder `icons` przeciągnie się razem z zawartością.
+4. Otwórz rozpakowany folder `wydarzenia-radomsko`, **zaznacz wszystko w środku** (Ctrl+A / Cmd+A) i przeciągnij do okna przeglądarki. Wszystkie pliki są w jednym folderze, bez podfolderów, więc nic się nie zgubi.
    - Pliki `.nojekyll` i `CNAME` mogą być ukryte. Na Macu pokażesz je skrótem Cmd+Shift+. (kropka), a w Windows: Eksplorator → Widok → Pokaż → Ukryte elementy.
 5. Na dole wpisz opis, np. „Pierwsza wersja”, i kliknij **Commit changes**.
-6. Sprawdź listę plików. Powinno być: `index.html`, `app.js`, `styles.css`, `events.json`, `sw.js`, `manifest.webmanifest`, `CNAME`, `.nojekyll`, `README.md` i folder `icons`.
+6. Sprawdź listę plików. Powinno być: `index.html`, `app.js`, `styles.css`, `events.json`, `sw.js`, `manifest.webmanifest`, `CNAME`, `.nojekyll`, `README.md`, ikony (`ikona.svg`, `ikona-kafel.svg`, `favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) i `kawa-qr.png`.
 
 ## Część 2. Włączenie strony (GitHub Pages)
 
@@ -121,6 +121,7 @@ Opisy pisz własnymi słowami, krótko, bez kopiowania całych akapitów z ogło
 | `app.js` | Logika: filtry, zapisane, pliki .ics, formularz |
 | `events.json` | **Lista wydarzeń: ten plik edytujesz najczęściej** |
 | `sw.js` | Działanie offline |
-| `manifest.webmanifest`, `icons/` | Instalacja na telefonie i ikony |
+| `manifest.webmanifest`, ikony `*.png` / `*.svg` | Instalacja na telefonie i ikony |
 | `CNAME` | Adres wydarzenia.radomskolastminute.pl dla GitHub Pages |
+| `kawa-qr.png` | Kod QR do „Postaw kawę” (buycoffee.to) |
 | `.nojekyll` | Mówi GitHubowi, żeby niczego nie przetwarzał |

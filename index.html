@@ -11,24 +11,24 @@
   <meta property="og:description" content="Co się dzieje dziś, jutro i w weekend w Radomsku. Tylko wydarzenia z oficjalnych stron.">
   <meta property="og:url" content="https://wydarzenia.radomskolastminute.pl/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wydarzenia.radomskolastminute.pl/icons/icon-512.png">
+  <meta property="og:image" content="https://wydarzenia.radomskolastminute.pl/icon-512.png">
   <meta property="og:locale" content="pl_PL">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/ikona.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>
     /* motyw ustawiany od razu, żeby strona nie mrugała innym kolorem */
     try { var l = JSON.parse(localStorage.getItem('wr_look') || '{}'), d = document.documentElement, b = l.b || 'jasne';
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="top">
     <div class="brand">
-      <img src="icons/ikona.svg" alt="" width="40" height="40">
+      <img src="ikona.svg" alt="" width="52" height="52">
       <div>
         <h1>Wydarzenia</h1>
         <p class="sub">Radomsko i okolice – co się dzieje dziś, jutro i w weekend</p>
@@ -57,7 +57,7 @@
       </section>
 
       <section class="card coffee">
-        <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="icons/kawa-qr.png">
+        <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="kawa-qr.png">
         <div class="ctext">
           <h2>Przydaje się? Postaw kawę ☕</h2>
           <p>Strona jest darmowa i bez reklam. Twoja kawa pozwala <b>na bieżąco dodawać nowe wydarzenia</b> i tworzyć <b>kolejne darmowe aplikacje</b>, które ułatwią życie mieszkańcom – a Ty dostaniesz do nich dostęp jako jeden z pierwszych.</p>
@@ -86,7 +86,7 @@
         <button type="button" id="icsAll" class="btn ghost wide" hidden>🔔 Dodaj wszystkie zapisane do kalendarza</button>
       </section>
       <section class="card coffee">
-        <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="icons/kawa-qr.png">
+        <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="kawa-qr.png">
         <div class="ctext">
           <h2>Przydaje się? Postaw kawę ☕</h2>
           <p>Strona jest darmowa i bez reklam. Twoja kawa pozwala <b>na bieżąco dodawać nowe wydarzenia</b> i tworzyć <b>kolejne darmowe aplikacje</b>, które ułatwią życie mieszkańcom – a Ty dostaniesz do nich dostęp jako jeden z pierwszych.</p>
@@ -137,7 +137,7 @@
     <p>Strona prywatna, niezwiązana z instytucjami ani organizatorami. Dane: oficjalne strony MDK, MOSiR, Muzeum Regionalnego, MBP i Starostwa Powiatowego w Radomsku.<span id="akt"></span> Zawsze sprawdź szczegóły u organizatora.</p>
     <p><a href="#" data-tab="dodaj">✉️ Zgłoś wydarzenie albo błąd</a></p>
     <p><a href="#" data-look>🎨 Zmień kolory i tło</a></p>
-    <p class="small">Wersja aplikacji: 5</p>
+    <p class="small">Wersja aplikacji: 6</p>
   </div>
 
   <nav class="tabbar" aria-label="Nawigacja">
@@ -165,6 +165,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
