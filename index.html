@@ -8,10 +8,12 @@
   <meta name="theme-color" content="#7c3aed">
   <link rel="canonical" href="https://wydarzenia.radomskolastminute.pl/">
   <meta property="og:title" content="Wydarzenia – Radomsko i okolice">
-  <meta property="og:description" content="Co się dzieje dziś, jutro i w weekend w Radomsku. Tylko wydarzenia z oficjalnych stron.">
+  <meta property="og:description" content="Co się dzieje dziś, jutro i w weekend w Radomsku, Bełchatowie, Piotrkowie i Częstochowie. Za darmo, bez logowania.">
   <meta property="og:url" content="https://wydarzenia.radomskolastminute.pl/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wydarzenia.radomskolastminute.pl/icon-512.png">
+  <meta property="og:image" content="https://wydarzenia.radomskolastminute.pl/post-wydarzenia.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
   <meta property="og:locale" content="pl_PL">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,7 +25,7 @@
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <header class="top">
@@ -38,8 +40,55 @@
   </header>
 
   <main id="app">
+    <!-- START -->
+    <div class="view" id="vStart">
+      <section class="card welcome">
+        <img src="ikona-kafel.svg" alt="" class="wlogo" width="88" height="88">
+        <h2>Co się dzieje w Radomsku i okolicy?</h2>
+        <p>Koncerty, spektakle, wystawy, kino, sport i jarmarki w <b>Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie</b> – w jednym miejscu. Tylko wydarzenia z oficjalnych stron organizatorów. Za darmo i bez logowania.</p>
+        <ul class="gtiles quick" id="quick"></ul>
+        <button type="button" class="btn wide" data-tab="odkrywaj">🧭 Odkrywaj wydarzenia →</button>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">⏭️ Najbliższe wydarzenia</h2>
+        <div id="nextList"></div>
+      </section>
+
+      <section class="card install" id="instCard">
+        <h2 class="h2">📲 Miej wydarzenia zawsze pod ręką</h2>
+        <p>Dodaj aplikację do ekranu głównego – otworzysz ją jednym dotknięciem, jak każdą inną. Bez sklepu z aplikacjami, bez logowania, za darmo. Zajmuje mniej miejsca niż jedno zdjęcie.</p>
+        <button type="button" class="btn wide gold" id="installBtn" hidden>📲 Zainstaluj aplikację</button>
+        <div class="instHow" id="instAndroid">
+          <b>Android (Chrome):</b>
+          <ol><li>Dotknij menu <b>⋮</b> w prawym górnym rogu.</li><li>Wybierz <b>Zainstaluj aplikację</b> albo <b>Dodaj do ekranu głównego</b>.</li><li>Potwierdź <b>Zainstaluj</b>.</li></ol>
+        </div>
+        <div class="instHow" id="instIos">
+          <b>iPhone (Safari):</b>
+          <ol><li>Dotknij <b>Udostępnij</b> <span class="ios-share" aria-hidden="true">⬆︎</span> na dole ekranu.</li><li>Przewiń w dół i wybierz <b>Do ekranu początkowego</b>.</li><li>Dotknij <b>Dodaj</b>.</li></ol>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">📍 Jak daleko?</h2>
+        <p class="muted small" id="originInfo">Pokażemy odległość do każdego wydarzenia. Lokalizacja zostaje tylko na Twoim telefonie.</p>
+        <button type="button" class="btn ghost wide" data-origin-open>📍 Ustaw, skąd liczyć odległość</button>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">🗺️ Jak się poruszać?</h2>
+        <ul class="kroki">
+          <li><span class="ki" aria-hidden="true">🧭</span><div><b>Odkrywaj</b><small>wybierz Dziś, Jutro albo Weekend, potem miasto i kategorię. Dotknij wydarzenia – zobaczysz szczegóły, odległość i dojazd.</small></div></li>
+          <li><span class="ki" aria-hidden="true">⭐</span><div><b>Zapisane</b><small>gwiazdka zapisuje wydarzenie. „Przypomnij” dodaje je do kalendarza w telefonie z alarmem.</small></div></li>
+          <li><span class="ki" aria-hidden="true">📤</span><div><b>Poleć</b><small>wyślij aplikację znajomym na WhatsAppie, Messengerze albo wrzuć grafikę na status.</small></div></li>
+          <li><span class="ki" aria-hidden="true">➕</span><div><b>Dodaj</b><small>znasz wydarzenie, którego brakuje? Zgłoś je – wystarczy link do ogłoszenia organizatora.</small></div></li>
+          <li><span class="ki" aria-hidden="true">🎨</span><div><b>Wygląd</b><small>przycisk w nagłówku – wybierz kolory i ciemne tło.</small></div></li>
+        </ul>
+      </section>
+    </div>
+
     <!-- ODKRYWAJ -->
-    <div class="view" id="vOdkrywaj">
+    <div class="view" id="vOdkrywaj" hidden>
       <section class="card">
         <div class="seg" role="tablist" aria-label="Kiedy">
           <button type="button" class="on" data-when="dzis" role="tab">Dziś</button>
@@ -55,6 +104,7 @@
 
       <section class="card">
         <h2 class="h2" id="rangeLabel">Dziś</h2>
+        <div class="originBar" id="originBar"></div>
         <div id="list" aria-live="polite"></div>
       </section>
 
@@ -68,15 +118,6 @@
         </div>
       </section>
 
-      <section class="card install" id="instCard">
-        <h2 class="h2">📲 Miej wydarzenia zawsze pod ręką</h2>
-        <p>Zainstaluj aplikację na telefonie – otworzysz ją jednym dotknięciem z ekranu głównego, jak każdą inną. Za darmo, bez logowania i bez sklepu z aplikacjami.</p>
-        <button type="button" class="btn wide gold" id="installBtn" hidden>Zainstaluj aplikację</button>
-        <ul class="inst">
-          <li><b>Android:</b> menu ⋮ w przeglądarce → <i>Zainstaluj aplikację</i> lub <i>Dodaj do ekranu głównego</i></li>
-          <li><b>iPhone:</b> przycisk Udostępnij <span aria-hidden="true">⎋</span> → <i>Do ekranu początkowego</i></li>
-        </ul>
-      </section>
     </div>
 
     <!-- ZAPISANE -->
@@ -104,6 +145,47 @@
           <li><span class="ki" aria-hidden="true">⭐</span><div><b>Zapisz je gwiazdką</b><small>zostanie na tym telefonie</small></div></li>
           <li><span class="ki" aria-hidden="true">🔔</span><div><b>Dodaj przypomnienie</b><small>telefon przypomni przed wydarzeniem</small></div></li>
         </ol>
+      </section>
+    </div>
+
+    <!-- POLEĆ -->
+    <div class="view" id="vPolec" hidden>
+      <section class="card welcome">
+        <h2>📤 Poleć znajomym</h2>
+        <p>Im więcej osób wie, co się dzieje w okolicy, tym pełniejsze sale i lepsze imprezy. Wyślij aplikację rodzinie i znajomym – zajmie Ci to 5 sekund.</p>
+        <button type="button" class="btn wide" data-share-app>📤 Udostępnij aplikację</button>
+        <div class="shareGrid">
+          <a class="btn ghost" id="shWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn ghost" id="shFb" target="_blank" rel="noopener">👍 Facebook</a>
+          <a class="btn ghost" id="shSms">✉️ SMS</a>
+          <button type="button" class="btn ghost" data-copy-link>🔗 Kopiuj link</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">📸 Wrzuć na status</h2>
+        <p class="muted small">Gotowa grafika na status WhatsApp, Instagram albo Facebook – z kodem QR do aplikacji.</p>
+        <div class="statusPrev"><img src="status-wydarzenia.jpg" alt="Grafika na status: Wydarzenia – Radomsko i okolice, z kodem QR" width="270" height="480" loading="lazy"></div>
+        <button type="button" class="btn wide gold" data-share-img="status-wydarzenia.jpg">📲 Udostępnij grafikę na status</button>
+        <a class="btn ghost wide" href="status-wydarzenia.jpg" download="status-wydarzenia.jpg">⬇️ Pobierz grafikę</a>
+        <details class="howto"><summary>Jak dodać status na WhatsAppie?</summary>
+          <ol><li>Dotknij <b>Udostępnij grafikę na status</b> i wybierz <b>WhatsApp</b>, a potem <b>Mój status</b>.</li>
+          <li>Albo pobierz grafikę, otwórz WhatsApp → <b>Aktualizacje</b> → <b>➕ Dodaj status</b> i wybierz ją z galerii.</li>
+          <li>W podpisie wklej link: <b>wydarzenia.radomskolastminute.pl</b></li></ol>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">🎉 Plan na weekend dla znajomych</h2>
+        <p class="muted small">Wyślij listę wydarzeń na najbliższy weekend – w Twoim mieście albo wszystkich.</p>
+        <button type="button" class="btn ghost wide" data-share-weekend>📋 Udostępnij plan na weekend</button>
+      </section>
+
+      <section class="card center">
+        <h2 class="h2">🔳 Pokaż kod QR</h2>
+        <p class="muted small">Znajomy obok? Niech zeskanuje kod aparatem telefonu.</p>
+        <img class="bigqr" src="qr-aplikacja.png" alt="Kod QR do aplikacji Wydarzenia" width="220" height="220" loading="lazy">
+        <p class="small"><b>wydarzenia.radomskolastminute.pl</b></p>
       </section>
     </div>
 
@@ -141,13 +223,21 @@
   <div class="foot">
     <p>Strona prywatna, niezwiązana z instytucjami ani organizatorami. Dane: oficjalne strony instytucji kultury, sportu i urzędów w Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie.<span id="akt"></span> Zawsze sprawdź szczegóły u organizatora.</p>
     <p><a href="#" data-tab="dodaj">✉️ Zgłoś wydarzenie albo błąd</a></p>
-    <p><a href="#" data-look>🎨 Zmień kolory i tło</a></p>
-    <p class="small">Wersja aplikacji: 7</p>
+    <p><a href="#" data-tab="polec">📤 Poleć aplikację znajomym</a> · <a href="#" data-look>🎨 Zmień kolory i tło</a></p>
+    <p class="small">Wersja aplikacji: 8</p>
+  </div>
+
+  <div class="instbar" id="instBar" hidden>
+    <span>📲 Dodaj Wydarzenia do ekranu głównego</span>
+    <button type="button" class="btn gold" id="instBarGo">Jak?</button>
+    <button type="button" class="xbtn" id="instBarX" aria-label="Zamknij">✕</button>
   </div>
 
   <nav class="tabbar" aria-label="Nawigacja">
-    <button type="button" data-tab="odkrywaj" class="on" aria-current="page"><span aria-hidden="true">🧭</span>Odkrywaj</button>
+    <button type="button" data-tab="start" class="on" aria-current="page"><span aria-hidden="true">🏠</span>Start</button>
+    <button type="button" data-tab="odkrywaj"><span aria-hidden="true">🧭</span>Odkrywaj</button>
     <button type="button" data-tab="zapisane"><span aria-hidden="true">⭐</span>Zapisane<b id="savedCount" class="badge" hidden></b></button>
+    <button type="button" data-tab="polec"><span aria-hidden="true">📤</span>Poleć</button>
     <button type="button" data-tab="dodaj"><span aria-hidden="true">➕</span>Dodaj</button>
   </nav>
 
@@ -168,8 +258,19 @@
     </div>
   </dialog>
 
+  <dialog id="originDlg" aria-label="Skąd liczyć odległość">
+    <div class="sheet">
+      <div class="lookHead"><h2>📍 Skąd liczyć odległość?</h2><button type="button" class="xbtn" data-origin-close aria-label="Zamknij">✕</button></div>
+      <p class="muted small">Twoja lokalizacja zostaje tylko na tym telefonie – nigdzie jej nie wysyłamy.</p>
+      <button type="button" class="btn wide" data-origin="gps">🎯 Użyj mojej lokalizacji</button>
+      <p class="muted small center" style="margin:12px 0 6px">albo wybierz miasto:</p>
+      <ul class="gtiles" id="originCities"></ul>
+      <button type="button" class="btn ghost wide" data-origin="off">Nie pokazuj odległości</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

@@ -4,8 +4,10 @@ Lekka aplikacja PWA (strona, którą można „zainstalować” na telefonie) po
 Bez serwera, bez bazy danych, bez mapy. Wszystkie wydarzenia są w jednym pliku: `events.json`.
 
 **Zakładki**
+- **Start**: co to za aplikacja, szybkie kafelki Dziś/Jutro/Weekend, najbliższe wydarzenia, instalacja na telefonie, odległości, jak się poruszać.
 - **Odkrywaj**: Dziś / Jutro / Weekend / Wszystko oraz filtr kategorii.
 - **Zapisane**: gwiazdka zapisuje wydarzenie na telefonie. „Przypomnij” pobiera plik `.ics` z alarmem (1 dzień, 2 godz. lub 30 min wcześniej), który otwiera się w kalendarzu telefonu. Jest też przycisk do Kalendarza Google.
+- **Poleć**: udostępnianie aplikacji (WhatsApp, Facebook, SMS, link), grafika na status, plan na weekend, kod QR.
 - **Dodaj**: formularz otwiera pocztę z gotowym zgłoszeniem na kontakt@radomskolastminute.pl. Wymagany jest link do oficjalnego ogłoszenia.
 
 ---
@@ -141,5 +143,7 @@ Opisy pisz własnymi słowami, krótko, bez kopiowania całych akapitów z ogło
 | `sw.js` | Działanie offline |
 | `manifest.webmanifest`, ikony `*.png` / `*.svg` | Instalacja na telefonie i ikony |
 | `CNAME` | Adres wydarzenia.radomskolastminute.pl dla GitHub Pages |
+| `status-wydarzenia.jpg`, `post-wydarzenia.jpg`, `qr-aplikacja.png` | Grafiki do udostępniania (status, post, kod QR) |
 | `kawa-qr.png` | Kod QR do „Postaw kawę” (buycoffee.to) |
+| `KONTEKST-PROJEKTU.md` | Ustalenia i historia projektu – dla AI i na przyszłość |
 | `.nojekyll` | Mówi GitHubowi, żeby niczego nie przetwarzał |

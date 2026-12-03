@@ -19,19 +19,56 @@
     inne:      { i: '✨', n: 'Inne', c: '#64748b' }
   };
   var CITIES = {
-    radomsko:    { n: 'Radomsko', s: 'Radomsko' },
-    belchatow:   { n: 'Bełchatów', s: 'Bełchatów' },
-    piotrkow:    { n: 'Piotrków Trybunalski', s: 'Piotrków Tryb.' },
-    czestochowa: { n: 'Częstochowa', s: 'Częstochowa' }
+    radomsko:    { n: 'Radomsko', s: 'Radomsko', g: 'Radomska', lat: 51.0669, lng: 19.4448 },
+    belchatow:   { n: 'Bełchatów', s: 'Bełchatów', g: 'Bełchatowa', lat: 51.3677, lng: 19.3569 },
+    piotrkow:    { n: 'Piotrków Trybunalski', s: 'Piotrków Tryb.', g: 'Piotrkowa Tryb.', lat: 51.4053, lng: 19.7031 },
+    czestochowa: { n: 'Częstochowa', s: 'Częstochowa', g: 'Częstochowy', lat: 50.8118, lng: 19.1203 }
   };
   function cityOf(e) { return CITIES[e.city] ? e.city : 'radomsko'; }
+
+  /* ---------- odległości (liczone tylko na telefonie) ---------- */
+  var ORIGIN_KEY = 'wr_origin';
+  function getOrigin() { try { var o = JSON.parse(localStorage.getItem(ORIGIN_KEY)); return o && o.m ? o : null; } catch (e) { return null; } }
+  function setOrigin(o) { try { if (o) localStorage.setItem(ORIGIN_KEY, JSON.stringify(o)); else localStorage.removeItem(ORIGIN_KEY); } catch (e) {} }
+  function originPoint() {
+    var o = getOrigin(); if (!o || o.m === 'off') return null;
+    if (o.m === 'city' && CITIES[o.c]) return { lat: CITIES[o.c].lat, lng: CITIES[o.c].lng, city: o.c };
+    if (o.m === 'gps' && typeof o.lat === 'number') return { lat: o.lat, lng: o.lng };
+    return null;
+  }
+  function originLabel() {
+    var o = getOrigin(); if (!o || o.m === 'off') return '';
+    return o.m === 'gps' ? 'Twojej lokalizacji' : (CITIES[o.c] ? CITIES[o.c].g : '');
+  }
+  function hav(a, b) {
+    var R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function evPoint(e) {
+    if (typeof e.lat === 'number' && typeof e.lng === 'number') return { lat: e.lat, lng: e.lng, exact: true };
+    var c = CITIES[cityOf(e)]; return { lat: c.lat, lng: c.lng, exact: false };
+  }
+  function distKm(e) { var o = originPoint(); return o ? hav(o, evPoint(e)) : null; }
+  function distLabel(e) {
+    var o = originPoint(); if (!o) return '';
+    var p = evPoint(e), d = hav(o, p);
+    if (!p.exact && (o.city === cityOf(e) || d < 5)) return 'na miejscu';
+    if (d < 1) return '< 1 km';
+    return 'ok. ' + Math.round(d) + ' km';
+  }
+  function mapsUrl(e) {
+    var p = evPoint(e);
+    var q = p.exact ? p.lat + ',' + p.lng : [e.place, e.address || CITIES[cityOf(e)].n].filter(Boolean).join(', ');
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
+  }
   var CATS = {}; Object.keys(CAT).forEach(function (k) { CATS[k] = CAT[k].i + ' ' + CAT[k].n; });
   function cat(e) { return CAT[e.category] || CAT.inne; }
   var DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
   var DAYS_SHORT = ['nd', 'pn', 'wt', 'śr', 'czw', 'pt', 'sb'];
   var MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 
-  var state = { events: [], updated: null, when: 'dzis', cat: 'all', city: 'all', today: todayStr() };
+  var state = { events: [], updated: null, when: 'dzis', cat: 'all', city: 'all', sort: 'czas', today: todayStr() };
   try { var sc = localStorage.getItem('wr_city'); if (sc && (sc === 'all' || CITIES[sc])) state.city = sc; } catch (e) {}
   var $ = function (s) { return document.querySelector(s); };
 
@@ -102,7 +139,7 @@
     return '<div class="tile" role="button" tabindex="0" data-id="' + esc(e.id) + '" style="--c:' + c.c + '">' +
       '<div class="dd">' + box + '</div>' +
       '<div class="tb"><b>' + esc(e.title) + '</b><small>📍 ' + esc(e.place) + (state.city === 'all' || showDay ? ' · ' + esc(CITIES[cityOf(e)].s) : '') + '</small>' +
-      '<span class="cat">' + c.i + ' ' + esc(c.n) + '</span></div>' +
+      '<span class="cat">' + c.i + ' ' + esc(c.n) + '</span>' + (distLabel(e) ? '<span class="km">' + distLabel(e) + '</span>' : '') + '</div>' +
       '<button type="button" class="star' + (on ? ' on' : '') + '" data-star="' + esc(e.id) + '" aria-label="' + (on ? 'Usuń z zapisanych' : 'Zapisz') + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>';
   }
@@ -170,6 +207,7 @@
     if (state.city !== 'all') label += ' · ' + CITIES[state.city].n;
     if (state.cat !== 'all') label += ' · ' + CAT[state.cat].n;
     $('#rangeLabel').textContent = label;
+    renderOriginBar();
 
     if (!items.length) {
       var btns = '';
@@ -180,6 +218,11 @@
       return;
     }
 
+    if (state.sort === 'blisko' && originPoint()) {
+      items.sort(function (x, y) { return (distKm(x) - distKm(y)) || sortEvents(x, y); });
+      $('#list').innerHTML = '<div class="tiles">' + items.map(function (e) { return cardHTML(e, true); }).join('') + '</div>';
+      return;
+    }
     var ongoing = items.filter(isOngoing), single = items.filter(function (e) { return !isOngoing(e); });
     var multiDay = r[0] !== r[1], html = '', group = [], last = null;
     var flush = function () { if (group.length) html += '<div class="tiles">' + group.join('') + '</div>'; group = []; };
@@ -194,6 +237,39 @@
       flush();
     }
     $('#list').innerHTML = html;
+  }
+
+  function renderOriginBar() {
+    var lab = originLabel();
+    $('#originBar').innerHTML = lab
+      ? '<span>📍 od <b>' + esc(lab) + '</b></span><button type="button" class="chipBtn" data-origin-open>zmień</button>' +
+        '<span class="sortSeg"><button type="button" data-sort="czas" class="' + (state.sort !== 'blisko' ? 'on' : '') + '">Wg czasu</button><button type="button" data-sort="blisko" class="' + (state.sort === 'blisko' ? 'on' : '') + '">Najbliżej</button></span>'
+      : '<button type="button" class="chipBtn" data-origin-open>📍 Pokaż odległości</button>';
+    var info = $('#originInfo');
+    if (info) info.innerHTML = lab ? 'Odległości liczymy od <b>' + esc(lab) + '</b>. Lokalizacja zostaje tylko na Twoim telefonie.' : 'Pokażemy odległość do każdego wydarzenia. Lokalizacja zostaje tylko na Twoim telefonie.';
+  }
+
+  /* ---------- strona Start ---------- */
+  function upcoming() {
+    var now = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+    return state.events.filter(function (e) {
+      if (!cityOk(e) || isOngoing(e) || !e.date || e.date < state.today) return false;
+      if (e.date === state.today && e.time && e.time < now && !new URLSearchParams(location.search).get('dzis')) return false;
+      return true;
+    }).sort(sortEvents);
+  }
+  function renderStart() {
+    var cnt = function (w) { var r = rangeFor(w); return state.events.filter(function (e) { return cityOk(e) && inRange(e, r); }).length; };
+    var q = [['dzis', '📅', 'Dziś'], ['jutro', '🌅', 'Jutro'], ['weekend', '🎉', 'Weekend'], ['wszystko', '🗓️', 'Wszystkie']];
+    $('#quick').innerHTML = q.map(function (x) {
+      var n = cnt(x[0]);
+      return '<li><button type="button" data-quick="' + x[0] + '" class="' + (n ? '' : 'zero') + '"><span class="ci">' + x[1] + '</span><span class="cn">' + x[2] + '</span><span class="cc">' + n + '</span></button></li>';
+    }).join('');
+    var nx = upcoming().slice(0, 4);
+    $('#nextList').innerHTML = nx.length
+      ? '<div class="tiles next">' + nx.map(function (e) { return cardHTML(e, true); }).join('') + '</div>' +
+        '<button type="button" class="linkBtn" data-quick="wszystko">Zobacz wszystkie' + (state.city !== 'all' ? ' – ' + esc(CITIES[state.city].n) : '') + ' →</button>'
+      : '<div class="empty">Brak nadchodzących wydarzeń.</div>';
   }
 
   function renderSaved() {
@@ -221,7 +297,7 @@
     if (state.updated) $('#akt').textContent = ' Wydarzenia zaktualizowane ' + shortDate(state.updated) + '.' + state.updated.slice(0, 4) + '.';
   }
 
-  function renderAll() { renderCats(); renderList(); renderSaved(); }
+  function renderAll() { renderCats(); renderList(); renderSaved(); renderStart(); }
 
   /* ---------- szczegóły ---------- */
   function findEvent(id) {
@@ -247,12 +323,15 @@
       '<h2>' + esc(e.title) + '</h2><p class="hero-d">' + esc(whenText(e)) + '</p>' +
       '<button type="button" class="close" aria-label="Zamknij" data-close>✕</button></div>' +
       '<ul class="info">' +
-      '<li><span class="ii">📍</span><div><b>' + esc(e.place) + '</b><small>' + esc(e.address || CITIES[cityOf(e)].n) + '</small></div></li>' +
+      '<li><span class="ii">📍</span><div><b>' + esc(e.place) + '</b><small>' + esc(e.address || CITIES[cityOf(e)].n) + (distLabel(e) ? ' · ' + distLabel(e) + (distLabel(e) === 'na miejscu' ? '' : ' od ' + esc(originLabel()) + ' (w linii prostej)') : '') + '</small></div></li>' +
       (e.organizer ? '<li><span class="ii">🏛️</span><div><small>Organizator</small>' + esc(e.organizer) + '</div></li>' : '') +
       '<li><span class="ii">🎟️</span><div><small>Wstęp</small>' + esc(e.price || 'sprawdź u organizatora') + '</div></li></ul>' +
       (e.description ? '<p class="desc">' + esc(e.description) + '</p>' : '') +
       '<div class="acts"><button type="button" class="btn' + (on ? '' : ' ghost') + '" data-star="' + esc(e.id) + '">' + (on ? '★ Zapisane' : '☆ Zapisz') + '</button>' +
-      '<button type="button" class="btn ghost" data-share="' + esc(e.id) + '">📤 Udostępnij</button></div>' +
+      '<button type="button" class="btn ghost" data-share="' + esc(e.id) + '">📤 Udostępnij</button>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="' + esc(mapsUrl(e)) + '">🧭 Dojazd</a>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="' + esc(waUrl(eventText(e) + '\n' + SITE + '#e=' + encodeURIComponent(e.id))) + '">💬 WhatsApp</a></div>' +
+      (originPoint() ? '' : '<button type="button" class="linkBtn" data-origin-open>📍 Pokaż, jak daleko to jest</button>') +
       '<div class="rem"><label class="lbl">🔔 Przypomnienie w kalendarzu<select class="sel" id="alarm">' + opts + '</select></label>' +
       '<button type="button" class="btn wide" data-ics="' + esc(e.id) + '">📅 Przypomnij</button>' +
       '<a class="btn ghost wide" target="_blank" rel="noopener" href="' + esc(googleCalUrl(e)) + '">Dodaj w Kalendarzu Google</a></div>' +
@@ -334,9 +413,45 @@
   }
 
   /* ---------- udostępnianie ---------- */
+  var APP_TEXT = 'Co się dzieje w Radomsku, Bełchatowie, Piotrkowie i Częstochowie? Koncerty, teatr, kino, sport – dziś, jutro i w weekend. Darmowa aplikacja, bez logowania 👉';
+  function waUrl(t) { return 'https://wa.me/?text=' + encodeURIComponent(t); }
+  function eventText(e) { return '🎟️ ' + e.title + '\n📅 ' + whenText(e) + '\n📍 ' + e.place + ', ' + CITIES[cityOf(e)].n; }
+  function shareApp() {
+    if (navigator.share) { navigator.share({ title: 'Wydarzenia – Radomsko i okolice', text: APP_TEXT, url: SITE }).catch(function () {}); return; }
+    copy(APP_TEXT + ' ' + SITE, 'Skopiowano – wklej znajomym');
+  }
+  function shareImage(src) {
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
+      var f = new File([b], src, { type: b.type || 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        return navigator.share({ files: [f], text: 'Wydarzenia w Radomsku i okolicy 👉 ' + SITE }).catch(function () {});
+      }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = src; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      toast('Pobrano grafikę – dodaj ją do statusu z galerii');
+    }).catch(function () { toast('Nie udało się pobrać grafiki'); });
+  }
+  function weekendText() {
+    var r = rangeFor('weekend');
+    var list = state.events.filter(function (e) { return cityOk(e) && inRange(e, r); }).sort(sortEvents);
+    var where = state.city === 'all' ? 'w Radomsku i okolicy' : '– ' + CITIES[state.city].n;
+    var lines = ['🎉 Weekend ' + shortDate(r[0]) + (r[0] !== r[1] ? '–' + shortDate(r[1]) : '') + ' ' + where + ':'];
+    list.slice(0, 12).forEach(function (e) {
+      lines.push('• ' + (isOngoing(e) ? 'do ' + shortDate(span(e).end) : DAYS_SHORT[dow(e.date)] + (e.time ? ' ' + e.time : '')) + ' – ' + e.title + ' (' + CITIES[cityOf(e)].s + ')');
+    });
+    if (list.length > 12) lines.push('…i jeszcze ' + (list.length - 12));
+    if (!list.length) lines.push('Na razie nic nie ma – zajrzyj w tygodniu.');
+    lines.push('', 'Wszystkie wydarzenia 👉 ' + SITE);
+    return lines.join('\n');
+  }
+  function shareWeekend() {
+    var t = weekendText();
+    if (navigator.share) { navigator.share({ text: t }).catch(function () {}); return; }
+    window.open(waUrl(t), '_blank', 'noopener');
+  }
   function share(e) {
     var url = SITE + '#e=' + encodeURIComponent(e.id);
-    var text = e.title + ' – ' + whenText(e) + ', ' + e.place;
+    var text = eventText(e);
     if (navigator.share) { navigator.share({ title: e.title, text: text, url: url }).catch(function () {}); return; }
     copy(text + '\n' + url, 'Skopiowano link');
   }
@@ -425,15 +540,17 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (getLook().b === 'auto') applyLook(getLook()); });
 
   /* ---------- zakładki ---------- */
-  var VIEWS = { odkrywaj: 'vOdkrywaj', zapisane: 'vZapisane', dodaj: 'vDodaj' };
-  function showTab(name) {
+  var VIEWS = { start: 'vStart', odkrywaj: 'vOdkrywaj', zapisane: 'vZapisane', polec: 'vPolec', dodaj: 'vDodaj' };
+  function showTab(name, keepScroll) {
+    if (!VIEWS[name]) name = 'start';
+    if (!/^#e=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + (name === 'start' ? '' : '#' + name));
     Object.keys(VIEWS).forEach(function (t) {
       $('#' + VIEWS[t]).hidden = t !== name;
       var b = document.querySelector('.tabbar [data-tab="' + t + '"]');
       b.classList.toggle('on', t === name);
       if (t === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    if (!keepScroll) window.scrollTo(0, 0);
   }
 
   var toastTimer;
@@ -456,6 +573,21 @@
       return;
     }
     if (ev.target === $('#look')) { closeLook(); return; }
+    if (ev.target === $('#originDlg')) { closeOrigin(); return; }
+    var x = ev.target.closest('[data-origin-open],[data-origin-close],[data-origin],[data-sort],[data-quick],[data-share-app],[data-share-img],[data-share-weekend],[data-copy-link]');
+    if (x) {
+      ev.preventDefault();
+      if (x.hasAttribute('data-origin-open')) { if ($('#detail').open) closeDetail(); openOrigin(); }
+      else if (x.hasAttribute('data-origin-close')) closeOrigin();
+      else if (x.dataset.origin) pickOrigin(x.dataset.origin);
+      else if (x.dataset.sort) { state.sort = x.dataset.sort; renderList(); }
+      else if (x.dataset.quick) { state.when = x.dataset.quick; document.querySelectorAll('.seg button').forEach(function (p) { p.classList.toggle('on', p.dataset.when === state.when); }); renderCats(); renderList(); showTab('odkrywaj'); }
+      else if (x.hasAttribute('data-share-app')) shareApp();
+      else if (x.dataset.shareImg) shareImage(x.dataset.shareImg);
+      else if (x.hasAttribute('data-share-weekend')) shareWeekend();
+      else if (x.hasAttribute('data-copy-link')) copy(APP_TEXT + ' ' + SITE, 'Skopiowano link – wklej znajomym');
+      return;
+    }
     var el = ev.target.closest('[data-star],[data-share],[data-ics],[data-close],[data-when],[data-city],[data-cat],[data-tab],[data-goto],.tile');
     if (!el) { if (ev.target === $('#detail')) closeDetail(); return; }
     if (el.dataset.star) { ev.stopPropagation(); var e1 = findEvent(el.dataset.star); toggleSaved(e1); if ($('#detail').open) openDetail(e1.id); return; }
@@ -504,12 +636,69 @@
     $('#copyOk').hidden = false;
   });
 
-  // instalacja (Android / Chrome)
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#instCard').hidden = true;
+  /* ---------- skąd liczyć odległość ---------- */
+  $('#originCities').innerHTML = Object.keys(CITIES).map(function (k) { return '<li><button type="button" data-origin="city:' + k + '">' + CITIES[k].s + '</button></li>'; }).join('');
+  function openOrigin() { var d = $('#originDlg'); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } }
+  function closeOrigin() { var d = $('#originDlg'); if (d.open) d.close ? d.close() : d.removeAttribute('open'); }
+  function afterOrigin(msg) { closeOrigin(); if (originPoint()) state.sort = 'blisko'; renderAll(); if (msg) toast(msg); }
+  function askGps(silent) {
+    if (!navigator.geolocation) { if (!silent) toast('Ten telefon nie udostępnia lokalizacji – wybierz miasto'); return; }
+    navigator.geolocation.getCurrentPosition(function (p) {
+      setOrigin({ m: 'gps', lat: Math.round(p.coords.latitude * 1000) / 1000, lng: Math.round(p.coords.longitude * 1000) / 1000 });
+      if (silent) renderAll(); else afterOrigin('📍 Pokazuję odległości od Twojej lokalizacji');
+    }, function () { if (!silent) toast('Nie udało się pobrać lokalizacji – wybierz miasto'); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 900000 });
+  }
+  function pickOrigin(v) {
+    if (v === 'gps') { toast('Pobieram lokalizację…'); askGps(false); return; }
+    if (v === 'off') { setOrigin({ m: 'off' }); state.sort = 'czas'; afterOrigin('Odległości wyłączone'); return; }
+    var c = v.split(':')[1]; if (CITIES[c]) { setOrigin({ m: 'city', c: c }); afterOrigin('📍 Odległości od ' + CITIES[c].g); }
+  }
+  (function refreshGps() {
+    var o = getOrigin();
+    if (o && o.m === 'gps' && navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (s) { if (s.state === 'granted') askGps(true); }).catch(function () {});
+    }
+  })();
+
+  /* ---------- instalacja na telefonie ---------- */
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (isIOS) $('#instAndroid').hidden = true;
+  if (isAndroid) $('#instIos').hidden = true;
   var deferred;
+  function hideInstall() { $('#instCard').hidden = true; $('#instBar').hidden = true; }
+  if (standalone) hideInstall();
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
-  window.addEventListener('appinstalled', function () { $('#instCard').hidden = true; });
-  $('#installBtn').addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred = null; $('#installBtn').hidden = true; });
+  window.addEventListener('appinstalled', function () { hideInstall(); toast('Gotowe! Aplikacja jest na ekranie głównym 🎉'); });
+  function doInstall() {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $('#installBtn').hidden = true; }); return true; }
+    return false;
+  }
+  $('#installBtn').addEventListener('click', doInstall);
+  var INST_X = 'wr_inst_x', VISITS = 'wr_visits';
+  (function instBar() {
+    if (standalone) return;
+    var visits = 0, hidUntil = 0;
+    try { visits = +(localStorage.getItem(VISITS) || 0) + 1; localStorage.setItem(VISITS, visits); hidUntil = +(localStorage.getItem(INST_X) || 0); } catch (e) {}
+    if (Date.now() < hidUntil) return;
+    setTimeout(function () { if (!standalone) $('#instBar').hidden = false; }, visits >= 2 ? 2500 : 20000);
+  })();
+  $('#instBarX').addEventListener('click', function () {
+    $('#instBar').hidden = true;
+    try { localStorage.setItem(INST_X, Date.now() + 14 * 864e5); } catch (e) {}
+  });
+  $('#instBarGo').addEventListener('click', function () {
+    if (doInstall()) { $('#instBar').hidden = true; return; }
+    $('#instBar').hidden = true; showTab('start');
+    setTimeout(function () { $('#instCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  });
+
+  /* ---------- poleć ---------- */
+  $('#shWa').href = waUrl(APP_TEXT + ' ' + SITE);
+  $('#shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(SITE);
+  $('#shSms').href = 'sms:?&body=' + encodeURIComponent(APP_TEXT + ' ' + SITE);
 
   /* ---------- start ---------- */
   function load() {
@@ -520,13 +709,15 @@
         state.updated = data.updated || null;
         renderAll(); renderMeta();
         var m = location.hash.match(/^#e=(.+)$/);
-        if (m) openDetail(decodeURIComponent(m[1]));
+        if (m) { showTab('odkrywaj'); openDetail(decodeURIComponent(m[1])); }
       })
       .catch(function () {
         $('#list').innerHTML = '<div class="empty">Nie udało się wczytać wydarzeń. Sprawdź internet i odśwież stronę.</div>';
         renderSaved();
       });
   }
+  var h0 = location.hash.replace('#', '');
+  if (VIEWS[h0]) showTab(h0, true);
   load();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
