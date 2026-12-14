@@ -5,7 +5,7 @@
 > **Po każdej zakończonej zmianie zaktualizuj ten plik** (sekcje 8 i 9) i oddaj go razem z plikami aplikacji.
 > W tym pliku NIE MA i NIE MOŻE BYĆ żadnych sekretów (haseł, kluczy prywatnych).
 
-Ostatnia aktualizacja: 2026-12-03 (sw.js `v8-2026-12-03`, wersja aplikacji 8)
+Ostatnia aktualizacja: 2026-12-14 (sw.js `v8-2026-12-03`, wersja aplikacji 8; events.json z 2026-12-14)
 
 ---
 
@@ -244,6 +244,12 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
   - przycisk WhatsApp przy wydarzeniu;
   - og:image to grafika kwadratowa;
   - dolne menu ma 5 przycisków.
+- 2026-12-14: aktualizacja `events.json` (tylko dane, bez zmian w kodzie):
+  - usunięte 36 minionych wydarzeń; dodane 18 nowych (razem 84: Częstochowa 44, Radomsko 20, Piotrków 14, Bełchatów 6);
+  - nowe m.in.: 2 wystawy w Muzeum Regionalnym w Radomsku, MDK luty (Jezioro Łabędzie, Budka Suflera, Prezent urodzinowy), kolędowanie i Miejski Sylwester w Bełchatowie, koncert kolęd PSM i gale/koncerty przy świecach w Piotrkowie, luty w Filharmonii Częstochowskiej;
+  - uzupełnione godziny 4 wydarzeń MDK w styczniu;
+  - wystawy muzealne mają koniec podany przez muzeum tylko miesiącem, więc `endDate` = ostatni dzień miesiąca;
+  - Teatr im. Mickiewicza i DMD Arena nie mają jeszcze nowych terminów na luty (DMD: od marca), lodzkie.travel nie ma jeszcze zestawienia na styczeń.
 - 2026-12-02: tekst na profil BuyCoffee z opisem aplikacji Wydarzenia („wszystkie aplikacje” zamiast „obie”).
 
 ## 9. Otwarte sprawy / do zrobienia
