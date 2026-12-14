@@ -293,9 +293,37 @@
     $('#savedList').innerHTML = html;
   }
 
+  function fullDate(s) { return shortDate(s) + '.' + s.slice(0, 4); }
   function renderMeta() {
-    if (state.updated) $('#akt').textContent = ' Wydarzenia zaktualizowane ' + shortDate(state.updated) + '.' + state.updated.slice(0, 4) + '.';
+    if (!state.updated) return;
+    document.querySelectorAll('.updDate').forEach(function (el) { el.textContent = fullDate(state.updated); });
   }
+
+  /* ---------- przycisk „Aktualizuj aplikację” ----------
+     Pobiera najnowszą wersję aplikacji i listy wydarzeń: sprawdza nowy service worker,
+     czyści pamięć podręczną i przeładowuje stronę. Bez internetu nic nie kasuje. */
+  var UPD_FLAG = 'wr_upd_done';
+  function updateApp() {
+    if (navigator.onLine === false) { toast('Brak internetu – połącz się i spróbuj ponownie.'); return; }
+    var btns = document.querySelectorAll('[data-update]');
+    btns.forEach(function (b) { b.disabled = true; b.dataset.label = b.textContent; b.textContent = '⏳ Aktualizuję…'; });
+    var restore = function () { btns.forEach(function (b) { b.disabled = false; b.textContent = b.dataset.label; }); };
+    // najpierw sprawdzamy, czy serwer odpowiada (żeby nie skasować pamięci bez internetu)
+    fetch('events.json?u=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () {
+        var jobs = [];
+        if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(function (reg) { return reg && reg.update(); }).catch(function () {}));
+        if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }).catch(function () {}));
+        return Promise.all(jobs);
+      })
+      .then(function () {
+        try { sessionStorage.setItem(UPD_FLAG, '1'); } catch (e) {}
+        location.reload();
+      })
+      .catch(function () { restore(); toast('Nie udało się połączyć. Spróbuj za chwilę.'); });
+  }
+  document.addEventListener('click', function (ev) { if (ev.target.closest('[data-update]')) { ev.preventDefault(); updateApp(); } });
 
   function renderAll() { renderCats(); renderList(); renderSaved(); renderStart(); }
 
@@ -708,6 +736,7 @@
         state.events = (data.events || []).filter(function (e) { return e && e.id && e.title && (e.date || e.endDate); });
         state.updated = data.updated || null;
         renderAll(); renderMeta();
+        try { if (sessionStorage.getItem(UPD_FLAG)) { sessionStorage.removeItem(UPD_FLAG); toast('✅ Zaktualizowano. Lista wydarzeń z dnia ' + (state.updated ? fullDate(state.updated) : '–') + '.'); } } catch (e) {}
         var m = location.hash.match(/^#e=(.+)$/);
         if (m) { showTab('odkrywaj'); openDetail(decodeURIComponent(m[1])); }
       })

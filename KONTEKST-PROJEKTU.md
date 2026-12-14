@@ -5,7 +5,7 @@
 > **Po każdej zakończonej zmianie zaktualizuj ten plik** (sekcje 8 i 9) i oddaj go razem z plikami aplikacji.
 > W tym pliku NIE MA i NIE MOŻE BYĆ żadnych sekretów (haseł, kluczy prywatnych).
 
-Ostatnia aktualizacja: 2026-12-14 (sw.js `v8-2026-12-03`, wersja aplikacji 8; events.json z 2026-12-14)
+Ostatnia aktualizacja: 2026-12-14 (sw.js `v9-2026-12-14`, wersja aplikacji 9)
 
 ---
 
@@ -23,7 +23,8 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
     - 4 najbliższe wydarzenia;
     - karta instalacji z instrukcją Android/iPhone (pokazuje się instrukcja dla danego telefonu);
     - „📍 Jak daleko?”;
-    - „🗺️ Jak się poruszać?” (opis zakładek i Wyglądu).
+    - „🗺️ Jak się poruszać?” (opis zakładek i Wyglądu);
+    - pod „Odkrywaj wydarzenia” linijka „🗓️ Lista wydarzeń z dnia: …” (pole `updated` z `events.json`) i przycisk „🔄 Aktualizuj aplikację” (to samo w stopce).
   - **Odkrywaj**:
     - przełącznik Dziś / Jutro / Weekend / Wszystko;
     - kafelki **Miasto** i **Kategorie** z licznikami; wszystkie kafelki widoczne naraz, bez przewijania w bok;
@@ -80,8 +81,8 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
 4. **Bez podfolderów.** Wszystkie pliki w katalogu głównym repo.
 5. **Nie zmieniaj `id` opublikowanego wydarzenia.** Od `id` zależą zapisane gwiazdki i przypomnienia (UID w `.ics`).
 6. Po zmianie `index.html`, `app.js` lub `styles.css`:
-   - podbij `VERSION` w `sw.js` (obecnie **v7-2026-12-02**);
-   - podbij `?v=` przy `styles.css` i `app.js` w `index.html` i w `sw.js` (obecnie **7**);
+   - podbij `VERSION` w `sw.js` (obecnie **v9-2026-12-14**);
+   - podbij `?v=` przy `styles.css` i `app.js` w `index.html` i w `sw.js` (obecnie **9**);
    - podbij „Wersja aplikacji” w stopce.
    Sama zmiana `events.json` tego nie wymaga, bo service worker pobiera go zawsze najpierw z sieci.
 7. Godziny wpisuj w **czasie polskim**. Aplikacja sama przelicza czas letni i zimowy (`warsawToDate`).
@@ -170,6 +171,10 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
   - Motywy: **Radosny** (domyślny; gradient #7c3aed → #db2777 → #f97316, akcent #fde047), Klasyczny (zieleń), Scena MDK, Koncert nocą, Muzeum w ratuszu, Aquara, Świąteczny jarmark, Biblioteka, Stadion.
   - Tła: Jasne, Kremowe, Białe, Ciemne, Noc, Jak telefon.
   - Nowy motyw: blok `[data-theme="…"]` w `styles.css` (zmienne `--g`, `--g2`, `--head`, `--head2`, `--head3`, `--acc`, `--acc-ink`, `--btn`) i wpis w `THEMES` w `app.js`.
+- **Aktualizuj aplikację** (`updateApp()` w app.js, przyciski `[data-update]`, data w `.updDate`):
+  - najpierw pobiera `events.json` z sieci; bez internetu niczego nie kasuje i pokazuje komunikat;
+  - potem `reg.update()` service workera, usuwa całą pamięć podręczną (`caches`) i przeładowuje stronę;
+  - po przeładowaniu toast „✅ Zaktualizowano. Lista wydarzeń z dnia …” (flaga `wr_upd_done` w sessionStorage).
 - **Udostępnianie:** link `https://wydarzenia.radomskolastminute.pl/#e=<id>` otwiera szczegóły wydarzenia.
 - **Instalacja:** karta z instrukcją dla Androida i iPhone'a, przycisk „Zainstaluj aplikację” (beforeinstallprompt). Karta znika w zainstalowanej aplikacji.
 - **Zatwierdzanie zgłoszeń:** ręcznie. Właściciel sprawdza link do źródła w e-mailu i dopisuje blok do `events.json` na GitHubie (opis w README).
@@ -244,6 +249,7 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
   - przycisk WhatsApp przy wydarzeniu;
   - og:image to grafika kwadratowa;
   - dolne menu ma 5 przycisków.
+- 2026-12-14 (v9): data aktualizacji listy na Start i w stopce oraz przycisk **„🔄 Aktualizuj aplikację”**. Ze stopki usunięte zdublowane zdanie „Wydarzenia zaktualizowane …”.
 - 2026-12-14: aktualizacja `events.json` (tylko dane, bez zmian w kodzie):
   - usunięte 36 minionych wydarzeń; dodane 18 nowych (razem 84: Częstochowa 44, Radomsko 20, Piotrków 14, Bełchatów 6);
   - nowe m.in.: 2 wystawy w Muzeum Regionalnym w Radomsku, MDK luty (Jezioro Łabędzie, Budka Suflera, Prezent urodzinowy), kolędowanie i Miejski Sylwester w Bełchatowie, koncert kolęd PSM i gale/koncerty przy świecach w Piotrkowie, luty w Filharmonii Częstochowskiej;

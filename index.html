@@ -25,7 +25,7 @@
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="top">
@@ -48,6 +48,10 @@
         <p>Koncerty, spektakle, wystawy, kino, sport i jarmarki w <b>Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie</b> – w jednym miejscu. Tylko wydarzenia z oficjalnych stron organizatorów. Za darmo i bez logowania.</p>
         <ul class="gtiles quick" id="quick"></ul>
         <button type="button" class="btn wide" data-tab="odkrywaj">🧭 Odkrywaj wydarzenia →</button>
+        <div class="updBar">
+          <span>🗓️ Lista wydarzeń z dnia: <b class="updDate">…</b></span>
+          <button type="button" class="updBtn" data-update>🔄 Aktualizuj aplikację</button>
+        </div>
       </section>
 
       <section class="card">
@@ -224,7 +228,9 @@
     <p>Strona prywatna, niezwiązana z instytucjami ani organizatorami. Dane: oficjalne strony instytucji kultury, sportu i urzędów w Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie.<span id="akt"></span> Zawsze sprawdź szczegóły u organizatora.</p>
     <p><a href="#" data-tab="dodaj">✉️ Zgłoś wydarzenie albo błąd</a></p>
     <p><a href="#" data-tab="polec">📤 Poleć aplikację znajomym</a> · <a href="#" data-look>🎨 Zmień kolory i tło</a></p>
-    <p class="small">Wersja aplikacji: 8</p>
+    <p>🗓️ Lista wydarzeń z dnia: <b class="updDate">…</b></p>
+    <p><button type="button" class="btn ghost" data-update>🔄 Aktualizuj aplikację</button></p>
+    <p class="small">Wersja aplikacji: 9</p>
   </div>
 
   <div class="instbar" id="instBar" hidden>
@@ -271,6 +277,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
