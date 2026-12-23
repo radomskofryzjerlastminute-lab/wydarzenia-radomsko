@@ -1,5 +1,5 @@
 /* Service worker: aplikacja działa offline, a lista wydarzeń zawsze próbuje pobrać się świeża. */
-const VERSION = 'v9c-2026-12-23'; // zmień przy każdej zmianie plików aplikacji
+const VERSION = 'v9d-2026-12-23'; // zmień przy każdej zmianie plików aplikacji
 const SHELL = ['./', 'index.html', 'styles.css?v=9', 'app.js?v=9', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'ikona.svg', 'favicon.svg', 'kawa-qr.png', 'qr-aplikacja.png', 'ikona-kafel.svg'];
 
@@ -12,7 +12,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.mp4')) return;
   // events.json: najpierw sieć, w razie braku internetu – ostatnia zapisana kopia
   if (url.pathname.endsWith('events.json')) {
     e.respondWith(fetch(e.request).then(r => {

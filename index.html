@@ -80,6 +80,11 @@
       </section>
 
       <section class="card">
+        <h2 class="h2">🎬 Zobacz, jak to działa</h2>
+        <video id="film" src="film.mp4" poster="film.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Film: jak działają Wydarzenia" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:18px;background:#2a0f4f"></video>
+      </section>
+
+      <section class="card">
         <h2 class="h2">🗺️ Jak się poruszać?</h2>
         <ul class="kroki">
           <li><span class="ki" aria-hidden="true">🧭</span><div><b>Odkrywaj</b><small>wybierz Dziś, Jutro albo Weekend, potem miasto i kategorię. Dotknij wydarzenia – zobaczysz szczegóły, odległość i dojazd.</small></div></li>
@@ -278,6 +283,7 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=9"></script>
+  <script>/* film milknie po zmianie zakładki */document.addEventListener("click",function(){setTimeout(function(){var f=document.getElementById("film");if(f&&!f.offsetParent&&!f.paused)f.pause();},50);});</script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
