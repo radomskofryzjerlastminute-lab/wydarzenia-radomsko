@@ -267,3 +267,4 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
 - [ ] Później, po decyzji właściciela: Supabase (zgłoszenia w bazie i przycisk Zatwierdź / Odrzuć w panelu admina), mapa.
 - [ ] Do rozważenia: dokładne współrzędne (`lat`/`lng`) dla stałych miejsc (MDK, Filharmonia, DMD Arena…), żeby odległości w tym samym mieście były dokładniejsze.
 - [ ] Źródła druków i grafik (`naklejki.html`, `prezent.html`, `share.html` – status i post) (`naklejki.html`, `prezent.html`, emoji SVG z `@iconify-json/noto`, czcionki `@fontsource/nunito`) były tylko w sesji roboczej AI. Przy zmianie druków trzeba je odtworzyć z PDF.
+- 2026-12-23 – maskotka: kotek Minutek na ekranie startowym (`minutek.webp` – ruchomy, `minutek-stoi.webp` – dla osób z wyłączonymi animacjami). Po dotknięciu podskakuje.

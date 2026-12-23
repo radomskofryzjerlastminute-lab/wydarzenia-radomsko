@@ -25,7 +25,7 @@
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="top">
@@ -43,7 +43,10 @@
     <!-- START -->
     <div class="view" id="vStart">
       <section class="card welcome">
-        <img src="ikona-kafel.svg" alt="" class="wlogo" width="88" height="88">
+        <div class="powitanie">
+          <button class="minutek" type="button" aria-label="Kotek Minutek – dotknij, podskoczy" onclick="var m=this;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')"><picture><source media="(prefers-reduced-motion: reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="280" height="402"></picture></button>
+          <p class="dymek">Masz plany na weekend?<br>Minutek podpowie! 🎶</p>
+        </div>
         <h2>Co się dzieje w Radomsku i okolicy?</h2>
         <p>Koncerty, spektakle, wystawy, kino, sport i jarmarki w <b>Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie</b> – w jednym miejscu. Tylko wydarzenia z oficjalnych stron organizatorów. Za darmo i bez logowania.</p>
         <ul class="gtiles quick" id="quick"></ul>
