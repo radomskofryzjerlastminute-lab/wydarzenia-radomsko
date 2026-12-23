@@ -70,7 +70,7 @@ koncerty, teatr i kabaret, wystawy, kino, sport i rekreacja, wydarzenia dla dzie
 | Zapasowy adres | https://radomskofryzjerlastminute-lab.github.io/wydarzenia-radomsko/ |
 | Dane | jeden plik `events.json` w repo, edytowany ręcznie na GitHubie |
 | Zgłoszenia | `mailto:` na kontakt@radomskolastminute.pl, bez serwera |
-| Kawa | https://buycoffee.to/radomskolastminute; kod QR od właściciela: `kawa-qr.png` (z logo filiżanki) |
+| Kawa | https://buycoffee.to/kawadlalastminute; kod QR od właściciela: `kawa-qr.png` (z logo filiżanki) |
 | Sekrety | brak (projekt nie ma żadnych kluczy) |
 
 ## 4. Żelazne zasady (NIE ŁAMAĆ)
