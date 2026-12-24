@@ -26,7 +26,6 @@
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
   <link rel="stylesheet" href="styles.css?v=12">
-<style>@media(max-width:350px){.top .brand h1{font-size:1.2rem}.top .brand{gap:9px}}</style>
 </head>
 <body>
   <header class="top">
@@ -36,7 +35,6 @@
         <h1>Wydarzenia</h1>
         <p class="sub">Radomsko i okolice</p>
       </div>
-      <a class="kotek" href="https://aplikacje.radomskolastminute.pl/#minutek" aria-label="Zapytaj Minutka" title="Zapytaj Minutka" style="flex:none;display:block;width:48px;height:48px;padding:0;margin:0 0 0 auto;background:none;border-radius:50%"><img src="kotek.webp" width="48" height="48" alt="" style="display:block;width:48px;height:48px;border-radius:50%"></a>
       <button type="button" class="themeBtn" data-look aria-label="Zmień kolory i tło"><span aria-hidden="true">🎨</span></button>
     </div>
   </header>
@@ -45,10 +43,7 @@
     <!-- START -->
     <div class="view" id="vStart">
       <section class="card welcome">
-        <div class="powitanie">
-          <button class="minutek" type="button" aria-label="Kotek Minutek – dotknij, podskoczy" onclick="var m=this;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')"><picture><source media="(prefers-reduced-motion: reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="280" height="402"></picture></button>
-          <p class="dymek">Masz plany?<br>Minutek podpowie! 🎶</p>
-        </div>
+        <minutek-okno tekst="Masz plany? Podpowiem!" pole="Zapytaj…" pytania="Co robić w weekend?|Koncerty|Dla dzieci|Kino" kolor="#9d174d" tlo="#fdeaf4"><a href="https://aplikacje.radomskolastminute.pl/#minutek">Zapytaj Minutka</a></minutek-okno>
         <ul class="gtiles quick" id="quick"></ul>
       </section>
 
@@ -291,5 +286,6 @@
   <script>/* film milknie po zmianie zakładki */document.addEventListener("click",function(){setTimeout(function(){var f=document.getElementById("film");if(f&&!f.offsetParent&&!f.paused)f.pause();},50);});</script>
 <script src="app.js?v=10"></script>
 <script src="dodaj.js"></script>
+<script src="https://aplikacje.radomskolastminute.pl/minutek.js" defer></script>
 </body>
 </html>
