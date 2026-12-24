@@ -25,7 +25,7 @@
       if (b === 'auto') b = matchMedia('(prefers-color-scheme: dark)').matches ? 'ciemne' : 'jasne';
       d.setAttribute('data-theme', l.t || 'radosny'); d.setAttribute('data-bg', b); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <header class="top">
@@ -33,9 +33,9 @@
       <img src="ikona.svg" alt="" width="52" height="52">
       <div>
         <h1>Wydarzenia</h1>
-        <p class="sub">Radomsko, Bełchatów, Piotrków, Częstochowa – dziś, jutro, w weekend</p>
+        <p class="sub">Radomsko i okolice</p>
       </div>
-      <button type="button" class="themeBtn" data-look aria-label="Zmień kolory i tło"><span aria-hidden="true">🎨</span><small>Wygląd</small></button>
+      <button type="button" class="themeBtn" data-look aria-label="Zmień kolory i tło"><span aria-hidden="true">🎨</span></button>
     </div>
   </header>
 
@@ -45,24 +45,26 @@
       <section class="card welcome">
         <div class="powitanie">
           <button class="minutek" type="button" aria-label="Kotek Minutek – dotknij, podskoczy" onclick="var m=this;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')"><picture><source media="(prefers-reduced-motion: reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="280" height="402"></picture></button>
-          <p class="dymek">Masz plany na weekend?<br>Minutek podpowie! 🎶</p>
+          <p class="dymek">Masz plany?<br>Minutek podpowie! 🎶</p>
         </div>
-        <h2>Co się dzieje w Radomsku i okolicy?</h2>
-        <p>Koncerty, spektakle, wystawy, kino, sport i jarmarki w <b>Radomsku, Bełchatowie, Piotrkowie Trybunalskim i Częstochowie</b> – w jednym miejscu. Tylko wydarzenia z oficjalnych stron organizatorów. Za darmo i bez logowania.</p>
         <ul class="gtiles quick" id="quick"></ul>
-        <button type="button" class="btn wide" data-tab="odkrywaj">🧭 Odkrywaj wydarzenia →</button>
-        <div class="updBar">
-          <span>🗓️ Lista wydarzeń z dnia: <b class="updDate">…</b></span>
-          <button type="button" class="updBtn" data-update>🔄 Aktualizuj aplikację</button>
-        </div>
       </section>
 
       <section class="card">
-        <h2 class="h2">⏭️ Najbliższe wydarzenia</h2>
+        <h2 class="h2">Na co masz ochotę?</h2>
+        <ul class="katS" id="katS"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="h2">Najbliższe</h2>
         <div id="nextList"></div>
       </section>
 
-      <section class="card install" id="instCard">
+
+
+
+      <details class="card pomD"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></svg>Pomoc i instalacja</summary>
+      <div class="pd" id="instCard">
         <h2 class="h2">📲 Miej wydarzenia zawsze pod ręką</h2>
         <p>Dodaj aplikację do ekranu głównego – otworzysz ją jednym dotknięciem, jak każdą inną. Bez sklepu z aplikacjami, bez logowania, za darmo. Zajmuje mniej miejsca niż jedno zdjęcie.</p>
         <button type="button" class="btn wide gold" id="installBtn" hidden>📲 Zainstaluj aplikację</button>
@@ -74,20 +76,17 @@
           <b>iPhone (Safari):</b>
           <ol><li>Dotknij <b>Udostępnij</b> <span class="ios-share" aria-hidden="true">⬆︎</span> na dole ekranu.</li><li>Przewiń w dół i wybierz <b>Do ekranu początkowego</b>.</li><li>Dotknij <b>Dodaj</b>.</li></ol>
         </div>
-      </section>
-
-      <section class="card">
+      </div>
+      <div class="pd">
         <h2 class="h2">📍 Jak daleko?</h2>
         <p class="muted small" id="originInfo">Pokażemy odległość do każdego wydarzenia. Lokalizacja zostaje tylko na Twoim telefonie.</p>
         <button type="button" class="btn ghost wide" data-origin-open>📍 Ustaw, skąd liczyć odległość</button>
-      </section>
-
-      <section class="card">
+      </div>
+      <div class="pd">
         <h2 class="h2">🎬 Zobacz, jak to działa</h2>
         <video id="film" src="film.mp4" poster="film.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Film: jak działają Wydarzenia" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:18px;background:#2a0f4f"></video>
-      </section>
-
-      <section class="card">
+      </div>
+      <div class="pd">
         <h2 class="h2">🗺️ Jak się poruszać?</h2>
         <ul class="kroki">
           <li><span class="ki" aria-hidden="true">🧭</span><div><b>Odkrywaj</b><small>wybierz Dziś, Jutro albo Weekend, potem miasto i kategorię. Dotknij wydarzenia – zobaczysz szczegóły, odległość i dojazd.</small></div></li>
@@ -96,7 +95,8 @@
           <li><span class="ki" aria-hidden="true">➕</span><div><b>Dodaj</b><small>znasz wydarzenie, którego brakuje? Zgłoś je – wystarczy link do ogłoszenia organizatora.</small></div></li>
           <li><span class="ki" aria-hidden="true">🎨</span><div><b>Wygląd</b><small>przycisk w nagłówku – wybierz kolory i ciemne tło.</small></div></li>
         </ul>
-      </section>
+      </div>
+      </details>
     </div>
 
     <!-- ODKRYWAJ -->
@@ -124,7 +124,7 @@
         <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="kawa-qr.png">
         <div class="ctext">
           <h2>Przydaje się? Postaw kawę ☕</h2>
-          <p>Strona jest darmowa i bez reklam. Twoja kawa pozwala <b>na bieżąco dodawać nowe wydarzenia</b> i tworzyć <b>kolejne darmowe aplikacje</b>, które ułatwią życie mieszkańcom – a Ty dostaniesz do nich dostęp jako jeden z pierwszych.</p>
+          <p>Aplikacja jest darmowa i bez reklam.</p>
           <a class="btn gold" target="_blank" rel="noopener" href="https://buycoffee.to/kawadlalastminute">Postaw kawę ↗</a>
           <small>buycoffee.to/kawadlalastminute · BLIK lub karta. Nie musisz podawać prawdziwego imienia i nazwiska – wystarczy pseudonim.</small>
         </div>
@@ -144,7 +144,7 @@
         <img class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" src="kawa-qr.png">
         <div class="ctext">
           <h2>Przydaje się? Postaw kawę ☕</h2>
-          <p>Strona jest darmowa i bez reklam. Twoja kawa pozwala <b>na bieżąco dodawać nowe wydarzenia</b> i tworzyć <b>kolejne darmowe aplikacje</b>, które ułatwią życie mieszkańcom – a Ty dostaniesz do nich dostęp jako jeden z pierwszych.</p>
+          <p>Aplikacja jest darmowa i bez reklam.</p>
           <a class="btn gold" target="_blank" rel="noopener" href="https://buycoffee.to/kawadlalastminute">Postaw kawę ↗</a>
           <small>buycoffee.to/kawadlalastminute · BLIK lub karta. Nie musisz podawać prawdziwego imienia i nazwiska – wystarczy pseudonim.</small>
         </div>
@@ -164,7 +164,7 @@
     <div class="view" id="vPolec" hidden>
       <section class="card welcome">
         <h2>📤 Poleć znajomym</h2>
-        <p>Im więcej osób wie, co się dzieje w okolicy, tym pełniejsze sale i lepsze imprezy. Wyślij aplikację rodzinie i znajomym – zajmie Ci to 5 sekund.</p>
+        
         <button type="button" class="btn wide" data-share-app>📤 Udostępnij aplikację</button>
         <div class="shareGrid">
           <a class="btn ghost" id="shWa" target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -249,11 +249,11 @@
   </div>
 
   <nav class="tabbar" aria-label="Nawigacja">
-    <button type="button" data-tab="start" class="on" aria-current="page"><span aria-hidden="true">🏠</span>Start</button>
-    <button type="button" data-tab="odkrywaj"><span aria-hidden="true">🧭</span>Odkrywaj</button>
-    <button type="button" data-tab="zapisane"><span aria-hidden="true">⭐</span>Zapisane<b id="savedCount" class="badge" hidden></b></button>
-    <button type="button" data-tab="polec"><span aria-hidden="true">📤</span>Poleć</button>
-    <button type="button" data-tab="dodaj"><span aria-hidden="true">➕</span>Dodaj</button>
+    <button type="button" data-tab="start" class="on" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM10 20v-6h4v6"/></svg>Start</button>
+    <button type="button" data-tab="odkrywaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>Szukaj</button>
+    <button type="button" data-tab="zapisane"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>Zapisane<b id="savedCount" class="badge" hidden></b></button>
+    <button type="button" data-tab="polec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 13v5a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5"/></svg>Poleć</button>
+    <button type="button" data-tab="dodaj"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</button>
   </nav>
 
   <dialog id="detail" aria-label="Szczegóły wydarzenia">
@@ -287,6 +287,7 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script>/* film milknie po zmianie zakładki */document.addEventListener("click",function(){setTimeout(function(){var f=document.getElementById("film");if(f&&!f.offsetParent&&!f.paused)f.pause();},50);});</script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="dodaj.js"></script>
 </body>
 </html>

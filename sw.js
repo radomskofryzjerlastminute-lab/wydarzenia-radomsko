@@ -1,6 +1,6 @@
 /* Service worker: aplikacja działa offline, a lista wydarzeń zawsze próbuje pobrać się świeża. */
-const VERSION = 'v9f-2026-12-24'; // zmień przy każdej zmianie plików aplikacji
-const SHELL = ['./', 'index.html', 'styles.css?v=11', 'app.js?v=9', 'manifest.webmanifest',
+const VERSION = 'v10-2026-12-24'; // zmień przy każdej zmianie plików aplikacji
+const SHELL = ['./', 'dodaj.js', 'index.html', 'styles.css?v=12', 'app.js?v=10', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'ikona.svg', 'favicon.svg', 'kawa-qr.png', 'qr-aplikacja.png', 'ikona-kafel.svg'];
 
 self.addEventListener('install', e => {

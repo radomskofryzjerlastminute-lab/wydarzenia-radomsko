@@ -18,6 +18,18 @@
     warsztaty: { i: '✂️', n: 'Warsztaty', c: '#a16207' },
     inne:      { i: '✨', n: 'Inne', c: '#64748b' }
   };
+  var RYS = {
+    koncert: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 9 40 4v7L18 16z" fill="#7c3aed"/><path d="M18 9h4v26h-4zM36 5h4v24h-4z" fill="#7c3aed"/><ellipse cx="15" cy="36" rx="8" ry="6.500" fill="#a78bfa"/><ellipse cx="33" cy="30" rx="8" ry="6.500" fill="#a78bfa"/></svg>',
+    teatr: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8c8 3 16 3 23 0v15c0 9-6 14-11.500 16C10 37 4 32 4 23z" fill="#ec4899"/><path d="M10 18h4M18 18h4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M10 25c3 5 8 5 11 0z" fill="#fff"/><path d="M29 17c5 1 10 1 15-1v14c0 7-4 12-9 14-3-1-6-3-8-6 3-3 4-8 4-13z" fill="#fbcfe8"/><path d="M34 25h2M40 24h2M34 36c1-3 5-4 7-1" stroke="#9d174d" stroke-width="2.500" stroke-linecap="round" fill="none"/></svg>',
+    wystawa: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h40v32H4z" fill="#b5784a"/><path d="M8 12h32v24H8z" fill="#bfe5fb"/><circle cx="32" cy="19" r="3.500" fill="#ffc62e"/><path d="M8 36l10-13 8 9 5-5 9 9z" fill="#2e9e57"/></svg>',
+    kino: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18h38v24a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#26313d"/><path d="m4 11 37-7 1.500 7-37 7z" fill="#5d6d7e"/><path d="m11 9.700 6-1.100 3 6.400-6 1.100zM23 7.400l6-1.100 3 6.400-6 1.100z" fill="#fff"/><path d="m20 25 10 6-10 6z" fill="#ff8a3d"/></svg>',
+    sport: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#2563eb" stroke-width="3"/><path d="m24 15 8.500 6.200-3.200 10H18.700l-3.200-10z" fill="#2563eb"/><path d="M24 15V5M32.500 21.200l9.500-3M29.300 31.200l5.800 8.300M18.700 31.200l-5.800 8.300M15.500 21.200l-9.500-3" stroke="#2563eb" stroke-width="3"/></svg>',
+    dzieci: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#c98544"/><circle cx="36" cy="12" r="7" fill="#c98544"/><circle cx="24" cy="25" r="18" fill="#dfa062"/><ellipse cx="24" cy="32" rx="9" ry="7.500" fill="#f8dcb8"/><circle cx="17" cy="22" r="2.500" fill="#26313d"/><circle cx="31" cy="22" r="2.500" fill="#26313d"/><ellipse cx="24" cy="29" rx="3" ry="2.200" fill="#26313d"/><path d="M20 33.500c2 2.500 6 2.500 8 0" stroke="#26313d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    spotkanie: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H16l-8 7v-7a4 4 0 0 1-4-4z" fill="#22a55a"/><path d="M11 12h16M11 18h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M38 17h2a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4v7l-8-7H20a4 4 0 0 1-4-4v-1l3-4h12a7 7 0 0 0 7-7z" fill="#a7e8c1"/></svg>',
+    warsztaty: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C12 5 4 13 4 24s9 19 18 19c5 0 4-4 3-7s1-6 5-6h6c5 0 8-3 8-8C44 12 35 5 24 5z" fill="#e8c08a"/><circle cx="14" cy="20" r="4" fill="#e4572e"/><circle cx="24" cy="13" r="4" fill="#ffc62e"/><circle cx="34" cy="18" r="4" fill="#2f9be6"/><circle cx="14" cy="31" r="4" fill="#2e9e57"/></svg>',
+    inne: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 3 6 13 14 2-10 10 2.500 14L24 35l-12.500 7L14 28 4 18l14-2z" fill="#ffc62e"/></svg>'
+  };
+  Object.keys(CAT).forEach(function (k) { CAT[k].s = RYS[k]; });
   var CITIES = {
     radomsko:    { n: 'Radomsko', s: 'Radomsko', g: 'Radomska', lat: 51.0669, lng: 19.4448 },
     belchatow:   { n: 'Bełchatów', s: 'Bełchatów', g: 'Bełchatowa', lat: 51.3677, lng: 19.3569 },
@@ -132,14 +144,14 @@
 
   function cardHTML(e, showDay) {
     var box;
-    if (isOngoing(e)) box = '<b>' + cat(e).i + '</b><small>' + (span(e).start > state.today ? 'od ' + shortDate(span(e).start) : 'do ' + shortDate(span(e).end)) + '</small>';
+    if (isOngoing(e)) box = cat(e).s + '<small>' + (span(e).start > state.today ? 'od ' + shortDate(span(e).start) : 'do ' + shortDate(span(e).end)) + '</small>';
     else if (showDay) box = '<b>' + shortDate(e.date) + '</b><small>' + DAYS_SHORT[dow(e.date)] + (e.time ? ' ' + e.time : '') + '</small>';
     else box = '<b>' + (e.time || '🕒') + '</b><small>' + (e.time ? DAYS_SHORT[dow(e.date)] : 'godz. u org.') + '</small>';
     var on = isSaved(e.id), c = cat(e);
     return '<div class="tile" role="button" tabindex="0" data-id="' + esc(e.id) + '" style="--c:' + c.c + '">' +
-      '<div class="dd">' + box + '</div>' +
+      '<div class="dd">' + (isOngoing(e) ? '' : c.s) + box + '</div>' +
       '<div class="tb"><b>' + esc(e.title) + '</b><small>📍 ' + esc(e.place) + (state.city === 'all' || showDay ? ' · ' + esc(CITIES[cityOf(e)].s) : '') + '</small>' +
-      '<span class="cat">' + c.i + ' ' + esc(c.n) + '</span>' + (distLabel(e) ? '<span class="km">' + distLabel(e) + '</span>' : '') + '</div>' +
+      '<span class="cat">' + esc(c.n) + '</span>' + (distLabel(e) ? '<span class="km">' + distLabel(e) + '</span>' : '') + '</div>' +
       '<button type="button" class="star' + (on ? ' on' : '') + '" data-star="' + esc(e.id) + '" aria-label="' + (on ? 'Usuń z zapisanych' : 'Zapisz') + '">' + (on ? '★' : '☆') + '</button>' +
       '</div>';
   }
@@ -187,7 +199,7 @@
         '<span class="ci" aria-hidden="true">' + icon + '</span><span class="cn">' + name + '</span><span class="cc">' + n + '</span></button></li>';
     };
     var html = tile('all', '📅', 'Wszystkie');
-    Object.keys(CAT).forEach(function (k) { html += tile(k, CAT[k].i, CAT[k].n); });
+    Object.keys(CAT).forEach(function (k) { html += tile(k, CAT[k].s, CAT[k].n); });
     $('#cats').innerHTML = html;
   }
 
@@ -263,8 +275,10 @@
     var q = [['dzis', '📅', 'Dziś'], ['jutro', '🌅', 'Jutro'], ['weekend', '🎉', 'Weekend'], ['wszystko', '🗓️', 'Wszystkie']];
     $('#quick').innerHTML = q.map(function (x) {
       var n = cnt(x[0]);
-      return '<li><button type="button" data-quick="' + x[0] + '" class="' + (n ? '' : 'zero') + '"><span class="ci">' + x[1] + '</span><span class="cn">' + x[2] + '</span><span class="cc">' + n + '</span></button></li>';
+      return '<li><button type="button" data-quick="' + x[0] + '" class="' + (n ? '' : 'zero') + '"><b class="ile">' + n + '</b><span class="cn">' + x[2] + '</span></button></li>';
     }).join('');
+    var ile = {}, rw = rangeFor('wszystko'); state.events.forEach(function (e) { if (cityOk(e) && inRange(e, rw)) { var k = CAT[e.category] ? e.category : 'inne'; ile[k] = (ile[k] || 0) + 1; } });
+    $('#katS').innerHTML = Object.keys(CAT).filter(function (k) { return ile[k]; }).map(function (k) { return '<li><button type="button" data-quick="wszystko" data-qcat="' + k + '">' + CAT[k].s + '<b>' + CAT[k].n + '</b></button></li>'; }).join('');
     var nx = upcoming().slice(0, 4);
     $('#nextList').innerHTML = nx.length
       ? '<div class="tiles next">' + nx.map(function (e) { return cardHTML(e, true); }).join('') + '</div>' +
@@ -285,7 +299,7 @@
     $('#icsAll').hidden = future.length < 2;
 
     if (!list.length) {
-      $('#savedList').innerHTML = '<div class="empty">Nic jeszcze nie zapisano.<br>Stuknij ☆ przy wydarzeniu w zakładce Odkrywaj.<br><button type="button" class="btn" data-tab="odkrywaj">🧭 Odkrywaj wydarzenia</button></div>';
+      $('#savedList').innerHTML = '<div class="empty">Nic jeszcze nie zapisano.<br>Stuknij ☆ przy wydarzeniu w zakładce Szukaj.<br><button type="button" class="btn" data-tab="odkrywaj">Szukaj wydarzeń</button></div>';
       return;
     }
     var html = '<div class="tiles">' + future.map(function (e) { return cardHTML(e, true); }).join('') + '</div>';
@@ -609,7 +623,7 @@
       else if (x.hasAttribute('data-origin-close')) closeOrigin();
       else if (x.dataset.origin) pickOrigin(x.dataset.origin);
       else if (x.dataset.sort) { state.sort = x.dataset.sort; renderList(); }
-      else if (x.dataset.quick) { state.when = x.dataset.quick; document.querySelectorAll('.seg button').forEach(function (p) { p.classList.toggle('on', p.dataset.when === state.when); }); renderCats(); renderList(); showTab('odkrywaj'); }
+      else if (x.dataset.quick) { state.when = x.dataset.quick; state.cat = x.dataset.qcat || 'all'; document.querySelectorAll('.seg button').forEach(function (p) { p.classList.toggle('on', p.dataset.when === state.when); }); renderCats(); renderList(); showTab('odkrywaj'); }
       else if (x.hasAttribute('data-share-app')) shareApp();
       else if (x.dataset.shareImg) shareImage(x.dataset.shareImg);
       else if (x.hasAttribute('data-share-weekend')) shareWeekend();
