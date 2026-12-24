@@ -81,7 +81,7 @@ main{max-width:720px;margin:-30px auto 0;padding:0 12px 24px}
 .gtiles button{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--field);font-size:15px;font-weight:600;text-align:left;cursor:pointer;line-height:1.2}
 .gtiles button .ci{font-size:20px;flex:none}
 .gtiles button .cn{flex:1;min-width:0}
-.gtiles button .cc{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--seg);color:var(--mut);font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.gtiles button .cc{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--seg);color:var(--ink);font-size:13px;display:inline-flex;align-items:center;justify-content:center}
 .gtiles button:hover,.gtiles button:focus-visible{border-color:var(--gt2);background:var(--soft);outline:none}
 .gtiles button.on{border-color:var(--gt);background:var(--soft);color:var(--gt)}
 .gtiles button.on .cc{background:var(--btn);color:#fff}
@@ -105,7 +105,7 @@ main{max-width:720px;margin:-30px auto 0;padding:0 12px 24px}
 .tb{flex:1;min-width:0}
 .tb b{display:block;font-size:16px;line-height:1.3}
 .tb small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.tb .cat{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--c,#666)}
+.tb .cat{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--c,#666) 72%,#000)}
 [data-bg="ciemne"] .tb .cat,[data-bg="noc"] .tb .cat{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .star{flex:none;background:none;border:0;font-size:24px;line-height:1;padding:0 2px;cursor:pointer;color:var(--mut);opacity:.6;min-width:36px;min-height:36px}
 .star.on{color:#eab308;opacity:1}
